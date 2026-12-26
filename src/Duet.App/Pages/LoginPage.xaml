@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Duet.App.ViewModels"
+             x:Class="Duet.App.Pages.LoginPage"
+             x:DataType="vm:LoginViewModel"
+             Title="Duet"
+             Shell.NavBarIsVisible="False">
+    <ScrollView>
+        <VerticalStackLayout Padding="24,40,24,28" Spacing="16" MaximumWidthRequest="440" HorizontalOptions="Center">
+
+            <!-- Фирменный знак: два переплетённых круга -->
+            <Grid WidthRequest="132" HeightRequest="96" HorizontalOptions="Center" Margin="0,8,0,0">
+                <Border BackgroundColor="{AppThemeBinding Light={StaticResource PrimaryContainerLight}, Dark={StaticResource PrimaryContainerDark}}"
+                        StrokeThickness="0" StrokeShape="RoundRectangle 42" WidthRequest="84" HeightRequest="84"
+                        HorizontalOptions="Start" VerticalOptions="Center" Padding="0" />
+                <Border BackgroundColor="{AppThemeBinding Light={StaticResource SecondaryContainerLight}, Dark={StaticResource SecondaryContainerDark}}"
+                        StrokeThickness="0" StrokeShape="RoundRectangle 42" WidthRequest="84" HeightRequest="84"
+                        HorizontalOptions="End" VerticalOptions="Center" Margin="0,12,0,0" Padding="0" />
+                <Image Style="{StaticResource IcHeartPrimary}" WidthRequest="34" HeightRequest="34"
+                       HorizontalOptions="Center" VerticalOptions="Center" />
+            </Grid>
+
+            <VerticalStackLayout Spacing="4" HorizontalOptions="Center">
+                <Label Text="Duet" Style="{StaticResource DisplayTitle}"
+                       TextColor="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}" />
+                <Label Text="Парный планер для двоих" Style="{StaticResource Caption}" />
+            </VerticalStackLayout>
+
+            <!-- Сегментированный переключатель режимов -->
+            <Border Style="{StaticResource FlatCard}" Padding="6" Margin="0,6,0,0">
+                <Grid ColumnDefinitions="*,*,*" ColumnSpacing="4">
+                    <Button Grid.Column="0" Text="Вход" Style="{StaticResource ChipButton}" Command="{Binding SetModeCommand}" CommandParameter="login"
+                            Opacity="{Binding Mode, Converter={StaticResource ModeEquals}, ConverterParameter=login}" />
+                    <Button Grid.Column="1" Text="Настройка" Style="{StaticResource ChipButton}" Command="{Binding SetModeCommand}" CommandParameter="setup"
+                            Opacity="{Binding Mode, Converter={StaticResource ModeEquals}, ConverterParameter=setup}" />
+                    <Button Grid.Column="2" Text="По коду" Style="{StaticResource ChipButton}" Command="{Binding SetModeCommand}" CommandParameter="invite"
+                            Opacity="{Binding Mode, Converter={StaticResource ModeEquals}, ConverterParameter=invite}" />
+                </Grid>
+            </Border>
+
+            <Border Padding="18" StrokeShape="RoundRectangle 28">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Адрес сервера" Style="{StaticResource SectionLabel}" Margin="2,2,0,0" />
+                    <Entry Text="{Binding ServerUrl}" Keyboard="Url" Placeholder="https://10.0.2.2:7266" />
+
+                    <Label Text="Логин" Style="{StaticResource SectionLabel}" Margin="2,4,0,0" />
+                    <Entry Text="{Binding Login}" Placeholder="логин" />
+
+                    <Label Text="Имя" Style="{StaticResource SectionLabel}" IsVisible="{Binding NeedsDisplayName}" />
+                    <Entry Text="{Binding DisplayName}" Placeholder="как вас зовут" IsVisible="{Binding NeedsDisplayName}" />
+
+                    <Label Text="Инвайт-код" Style="{StaticResource SectionLabel}" IsVisible="{Binding NeedsInviteCode}" />
+                    <Entry Text="{Binding InviteCode}" Placeholder="12 символов" IsVisible="{Binding NeedsInviteCode}" />
+
+                    <Label Text="Пароль" Style="{StaticResource SectionLabel}" Margin="2,4,0,0" />
+                    <Entry Text="{Binding Password}" IsPassword="True" Placeholder="пароль" />
+
+                    <Label Text="{Binding Error}" TextColor="{AppThemeBinding Light={StaticResource DangerLight}, Dark={StaticResource DangerDark}}"
+                           IsVisible="{Binding Error, Converter={StaticResource NotNullToBool}}" Margin="2,4,0,0" />
+
+                    <Button Text="Продолжить" Style="{StaticResource PrimaryButton}"
+                            Command="{Binding SubmitCommand}"
+                            IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBool}}"
+                            Margin="0,12,0,2" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Text="Только для двоих · всё хранится в вашей паре ♡" Style="{StaticResource Caption}"
+                   HorizontalOptions="Center" Margin="0,4,0,0" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

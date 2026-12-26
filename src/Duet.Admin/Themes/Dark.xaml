@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- Тёмная тема: глубокая слива с приглушёнными пастельными акцентами -->
+    <SolidColorBrush x:Key="BgBrush" Color="#1B1720" />
+    <SolidColorBrush x:Key="SidebarBrush" Color="#251F2D" />
+    <SolidColorBrush x:Key="SurfaceBrush" Color="#27222E" />
+    <SolidColorBrush x:Key="SurfaceAltBrush" Color="#322A39" />
+    <SolidColorBrush x:Key="HoverBrush" Color="#3C3145" />
+    <SolidColorBrush x:Key="PrimaryBrush" Color="#F0A9BF" />
+    <SolidColorBrush x:Key="PrimarySoftBrush" Color="#4A3241" />
+    <SolidColorBrush x:Key="SecondaryBrush" Color="#BEB1F0" />
+    <SolidColorBrush x:Key="SecondarySoftBrush" Color="#3A3150" />
+    <SolidColorBrush x:Key="AccentBrush" Color="#F0C3A4" />
+    <SolidColorBrush x:Key="SuccessBrush" Color="#8DD4B8" />
+    <SolidColorBrush x:Key="DangerBrush" Color="#F19CA6" />
+    <SolidColorBrush x:Key="DangerSoftBrush" Color="#4C2C35" />
+    <SolidColorBrush x:Key="TextBrush" Color="#F7EFF4" />
+    <SolidColorBrush x:Key="MutedBrush" Color="#B6A8B8" />
+    <SolidColorBrush x:Key="BorderBrush" Color="#3E3447" />
+    <SolidColorBrush x:Key="OnPrimaryBrush" Color="#2A1E28" />
+    <LinearGradientBrush x:Key="BrandGradient" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#6B465A" Offset="0" />
+        <GradientStop Color="#453A63" Offset="1" />
+    </LinearGradientBrush>
+
+</ResourceDictionary>

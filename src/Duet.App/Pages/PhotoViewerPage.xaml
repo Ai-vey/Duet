@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Duet.App.Pages.PhotoViewerPage"
+             BackgroundColor="Black">
+    <Grid RowDefinitions="Auto,*" Padding="12">
+        <Button Grid.Row="0" Text="✕ Закрыть" HorizontalOptions="End"
+                TextColor="White" BackgroundColor="#33000000"
+                Clicked="OnCloseClicked" />
+        <Image Grid.Row="1" x:Name="Photo" Aspect="AspectFit" />
+        <Grid.GestureRecognizers>
+            <TapGestureRecognizer Tapped="OnCloseClicked" />
+        </Grid.GestureRecognizers>
+    </Grid>
+</ContentPage>

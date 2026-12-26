@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Duet.App.ViewModels"
+             x:Class="Duet.App.Pages.ChatPage"
+             x:DataType="vm:ChatViewModel"
+             Title="Чат">
+    <Grid RowDefinitions="Auto,Auto,Auto,*,Auto" Padding="16,10,16,8" RowSpacing="8">
+
+        <!-- Компактная шапка с действием -->
+        <Grid Grid.Row="0" ColumnDefinitions="*,Auto" ColumnSpacing="12">
+            <VerticalStackLayout Spacing="2" VerticalOptions="Center">
+                <Label Text="ЛИЧНОЕ ПРОСТРАНСТВО" Style="{StaticResource Eyebrow}" />
+                <Label Text="Наш чат" Style="{StaticResource PageTitle}" />
+                <Label Text="Только мы вдвоём ♡" Style="{StaticResource Caption}" />
+            </VerticalStackLayout>
+            <Button Grid.Column="1" Style="{StaticResource IconButton}" VerticalOptions="Center"
+                    ImageSource="{AppThemeBinding Light={StaticResource IcCameraPrimaryLight}, Dark={StaticResource IcCameraPrimaryDark}}"
+                    Command="{Binding AttachPhotoCommand}" />
+        </Grid>
+
+        <!-- Поиск со встроенной иконкой -->
+        <Grid Grid.Row="1" ColumnDefinitions="*">
+            <Entry Grid.Column="0" Text="{Binding SearchQuery}"
+                   Placeholder="Поиск по сообщениям…" StyleClass="SearchInput"
+                   FontSize="14" VerticalOptions="Center" />
+            <Image Grid.Column="0" Style="{StaticResource IcSearchMuted}"
+                   WidthRequest="18" HeightRequest="18" HorizontalOptions="Start"
+                   Margin="14,0,0,0" InputTransparent="True" ZIndex="1" VerticalOptions="Center" />
+            <Button Grid.Column="0" Text="Найти" Style="{StaticResource ChipButton}"
+                    HorizontalOptions="End" Margin="0,0,6,0" VerticalOptions="Center"
+                    Command="{Binding SearchCommand}" />
+        </Grid>
+
+        <Label Grid.Row="2" Text="{Binding Status}" FontSize="12" Margin="4,0"
+               IsVisible="{Binding Status, Converter={StaticResource NotNullToBool}}"
+               TextColor="{AppThemeBinding Light={StaticResource SecondaryLight}, Dark={StaticResource SecondaryDark}}" />
+        <Label Grid.Row="2" Text="{Binding Error}" FontSize="12" Margin="4,0"
+               IsVisible="{Binding Error, Converter={StaticResource NotNullToBool}}"
+               TextColor="{AppThemeBinding Light={StaticResource DangerLight}, Dark={StaticResource DangerDark}}" />
+
+        <CollectionView Grid.Row="3" x:Name="MessagesList" ItemsSource="{Binding Messages}">
+            <CollectionView.EmptyView>
+                <VerticalStackLayout Spacing="12" Padding="32,48" VerticalOptions="Center">
+                    <Border Style="{StaticResource PrimaryTonalCard}" WidthRequest="72" HeightRequest="72"
+                            Padding="0" HorizontalOptions="Center" StrokeShape="RoundRectangle 36">
+                        <Image Style="{StaticResource IcHeartPrimary}" WidthRequest="32" HeightRequest="32"
+                               HorizontalOptions="Center" VerticalOptions="Center" />
+                    </Border>
+                    <Label Text="Пока тихо" Style="{StaticResource SectionTitle}" HorizontalOptions="Center" />
+                    <Label Text="Напишите друг другу первое сообщение" Style="{StaticResource Caption}"
+                           HorizontalOptions="Center" />
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="vm:ChatMessageItem">
+                    <Border Padding="14,10" Margin="0,5" MaximumWidthRequest="300"
+                            HorizontalOptions="{Binding IsMine, Converter={StaticResource MineAlign}}"
+                            BackgroundColor="{Binding IsMine, Converter={StaticResource MineBackground}}"
+                            StrokeThickness="0" StrokeShape="RoundRectangle 20,20,20,6">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="{Binding Body}" FontSize="15"
+                                   IsVisible="{Binding Body, Converter={StaticResource NotNullToBool}}" />
+                            <VerticalStackLayout Spacing="4" IsVisible="{Binding HasAttachment}">
+                                <Image Source="{Binding Preview}" Aspect="AspectFill"
+                                       HeightRequest="190" WidthRequest="240"
+                                       IsVisible="{Binding HasPreview}">
+                                    <Image.GestureRecognizers>
+                                        <TapGestureRecognizer
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type vm:ChatViewModel}}, Path=OpenPhotoCommand}"
+                                            CommandParameter="{Binding Message.AttachmentId}" />
+                                    </Image.GestureRecognizers>
+                                </Image>
+                                <HorizontalStackLayout Spacing="6"
+                                                       IsVisible="{Binding HasPreview, Converter={StaticResource InverseBool}}">
+                                    <Image Style="{StaticResource IcCameraPrimary}" WidthRequest="14" HeightRequest="14" />
+                                    <Label Text="фото загружается…" FontSize="12"
+                                           TextColor="{AppThemeBinding Light={StaticResource SecondaryLight}, Dark={StaticResource SecondaryDark}}" />
+                                </HorizontalStackLayout>
+                            </VerticalStackLayout>
+                            <HorizontalStackLayout Spacing="8">
+                                <Label Text="{Binding Time}" FontSize="11" Style="{StaticResource Caption}" />
+                                <Label Text="📌" FontSize="11" IsVisible="{Binding IsPinned}" />
+                                <Label Text="♥" FontSize="11" IsVisible="{Binding HasReactions}"
+                                       TextColor="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}" />
+                            </HorizontalStackLayout>
+                        </VerticalStackLayout>
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer NumberOfTapsRequired="2"
+                                                  Command="{Binding Source={RelativeSource AncestorType={x:Type vm:ChatViewModel}}, Path=ReactCommand}"
+                                                  CommandParameter="{Binding Message}" />
+                        </Border.GestureRecognizers>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <!-- Композер: камера + поле + круглая отправка -->
+        <Grid Grid.Row="4" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8" Padding="0,4">
+            <Button Grid.Column="0" Style="{StaticResource IconButton}" VerticalOptions="Center"
+                    ImageSource="{AppThemeBinding Light={StaticResource IcCameraMutedLight}, Dark={StaticResource IcCameraMutedDark}}"
+                    Command="{Binding AttachPhotoCommand}" />
+            <Entry Grid.Column="1" Text="{Binding Draft}" Placeholder="Скажи что-нибудь нежное…"
+                   ReturnType="Send" ReturnCommand="{Binding SendCommand}" VerticalOptions="Center" />
+            <Button Grid.Column="2" Style="{StaticResource CircleButton}" VerticalOptions="Center"
+                    ImageSource="{AppThemeBinding Light={StaticResource IcSendOnprimaryLight}, Dark={StaticResource IcSendOnprimaryDark}}"
+                    Command="{Binding SendCommand}" />
+        </Grid>
+    </Grid>
+</ContentPage>

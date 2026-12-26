@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Duet.App.ViewModels"
+             xmlns:dt="clr-namespace:Duet.Shared.Contracts;assembly=Duet.Shared"
+             x:Class="Duet.App.Pages.TasksPage"
+             x:DataType="vm:TasksViewModel"
+             Title="Задачи">
+    <Grid RowDefinitions="Auto,Auto,Auto,*" Padding="16,10" RowSpacing="10">
+
+        <Grid Grid.Row="0" ColumnDefinitions="*,Auto" ColumnSpacing="10">
+            <VerticalStackLayout Spacing="2" VerticalOptions="Center">
+                <Label Text="ПЛАНИРОВАНИЕ" Style="{StaticResource Eyebrow}" />
+                <Label Text="Наши задачи" Style="{StaticResource PageTitle}" />
+                <Label Text="Вместе или по очереди — как удобно вам ♡" Style="{StaticResource Caption}" />
+            </VerticalStackLayout>
+            <HorizontalStackLayout Grid.Column="1" Spacing="8" VerticalOptions="Center">
+                <Button Style="{StaticResource IconButton}" Clicked="OnRefreshClicked"
+                        ImageSource="{AppThemeBinding Light={StaticResource IcRefreshMutedLight}, Dark={StaticResource IcRefreshMutedDark}}" />
+                <Button Style="{StaticResource CircleButton}" Clicked="OnAddClicked"
+                        ImageSource="{AppThemeBinding Light={StaticResource IcPlusOnprimaryLight}, Dark={StaticResource IcPlusOnprimaryDark}}" />
+            </HorizontalStackLayout>
+        </Grid>
+
+        <Label Grid.Row="1" Text="{Binding Error}" TextColor="{AppThemeBinding Light={StaticResource DangerLight}, Dark={StaticResource DangerDark}}"
+               IsVisible="{Binding Error, Converter={StaticResource NotNullToBool}}" />
+
+        <Border Grid.Row="2" Style="{StaticResource FlatCard}" Padding="12,6" StrokeShape="RoundRectangle 18">
+            <Grid ColumnDefinitions="*,Auto">
+                <Border Style="{StaticResource PrimaryPill}" VerticalOptions="Center" HorizontalOptions="Start">
+                    <Label Text="{Binding OpenCount, StringFormat='{0} открыто'}" FontAttributes="Bold" FontSize="12"
+                           TextColor="{AppThemeBinding Light={StaticResource OnPrimaryContainerLight}, Dark={StaticResource OnPrimaryContainerDark}}" />
+                </Border>
+                <HorizontalStackLayout Grid.Column="1" Spacing="8" VerticalOptions="Center">
+                    <Label Text="Выполненные" Style="{StaticResource Caption}" VerticalOptions="Center" />
+                    <Switch IsToggled="{Binding ShowDone}" VerticalOptions="Center" />
+                </HorizontalStackLayout>
+            </Grid>
+        </Border>
+
+        <CollectionView Grid.Row="3" x:Name="TaskList" ItemsSource="{Binding Tasks}" Margin="0,2">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="dt:TaskDto">
+                    <Border Margin="0,5" Padding="12,12" StrokeShape="RoundRectangle 20">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnEditTapped" />
+                        </Border.GestureRecognizers>
+                        <Grid ColumnDefinitions="44,*" ColumnSpacing="12"
+                              Margin="{Binding ParentTaskId, Converter={StaticResource ParentIndent}}">
+                            <Button Grid.Column="0" Text="✓" WidthRequest="42" HeightRequest="42" FontSize="18"
+                                    BackgroundColor="{AppThemeBinding Light={StaticResource SurfaceLowLight}, Dark={StaticResource SurfaceLowDark}}"
+                                    TextColor="{AppThemeBinding Light={StaticResource OnSurfaceVariantLight}, Dark={StaticResource OnSurfaceVariantDark}}"
+                                    CornerRadius="21" Padding="0"
+                                    Clicked="OnToggleClicked" VerticalOptions="Center">
+                                <Button.Triggers>
+                                    <DataTrigger TargetType="Button" Binding="{Binding Status}" Value="Done">
+                                        <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource SuccessContainerLight}, Dark={StaticResource SuccessContainerDark}}" />
+                                        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource SuccessLight}, Dark={StaticResource SuccessDark}}" />
+                                    </DataTrigger>
+                                </Button.Triggers>
+                            </Button>
+                            <VerticalStackLayout Grid.Column="1" Spacing="6" VerticalOptions="Center">
+                                <HorizontalStackLayout Spacing="10">
+                                    <BoxView WidthRequest="4" HeightRequest="20" CornerRadius="2"
+                                             Color="{Binding Priority, Converter={StaticResource PriorityColor}}"
+                                             VerticalOptions="Center" />
+                                    <Label Text="{Binding Title}" FontAttributes="Bold" FontSize="15"
+                                           VerticalOptions="Center">
+                                        <Label.Triggers>
+                                            <DataTrigger TargetType="Label" Binding="{Binding Status}" Value="Done">
+                                                <Setter Property="TextDecorations" Value="Strikethrough" />
+                                                <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource OnSurfaceVariantLight}, Dark={StaticResource OnSurfaceVariantDark}}" />
+                                            </DataTrigger>
+                                        </Label.Triggers>
+                                    </Label>
+                                </HorizontalStackLayout>
+                                <HorizontalStackLayout Spacing="8">
+                                    <Border Style="{StaticResource CountPill}" Padding="10,3">
+                                        <Label Text="{Binding DueAt, Converter={StaticResource DueText}}" FontSize="11"
+                                               TextColor="{AppThemeBinding Light={StaticResource OnSurfaceVariantLight}, Dark={StaticResource OnSurfaceVariantDark}}" />
+                                    </Border>
+                                    <Border Style="{StaticResource PrimaryPill}" Padding="10,3">
+                                        <Label Text="{Binding AssigneeMode, Converter={StaticResource AssigneeText}}" FontSize="11"
+                                               TextColor="{AppThemeBinding Light={StaticResource OnPrimaryContainerLight}, Dark={StaticResource OnPrimaryContainerDark}}" />
+                                    </Border>
+                                    <Label Text="{Binding ., Converter={StaticResource JointProgress}}" FontSize="11"
+                                           TextColor="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}" />
+                                </HorizontalStackLayout>
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+            <CollectionView.EmptyView>
+                <VerticalStackLayout Spacing="12" Padding="32,48" VerticalOptions="Center">
+                    <Border Style="{StaticResource TonalCard}" WidthRequest="72" HeightRequest="72"
+                            Padding="0" HorizontalOptions="Center" StrokeShape="RoundRectangle 36">
+                        <Image Style="{StaticResource IcCheckSecondary}" WidthRequest="30" HeightRequest="30"
+                               HorizontalOptions="Center" VerticalOptions="Center" />
+                    </Border>
+                    <Label Text="Пока нет задач" Style="{StaticResource SectionTitle}" HorizontalOptions="Center" />
+                    <Label Text="Нажмите «+», чтобы запланировать что-то вдвоём" Style="{StaticResource Caption}"
+                           HorizontalOptions="Center" />
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+        </CollectionView>
+    </Grid>
+</ContentPage>

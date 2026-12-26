@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Duet.Admin/Duet.Admin.csproj" />
+    <Project Path="src/Duet.App/Duet.App.csproj" />
+    <Project Path="src/Duet.Server/Duet.Server.csproj" />
+    <Project Path="src/Duet.Shared/Duet.Shared.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Duet.Domain.Tests/Duet.Domain.Tests.csproj" />
+  </Folder>
+</Solution>

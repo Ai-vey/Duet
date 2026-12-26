@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Duet.App.ViewModels"
+             xmlns:dt="clr-namespace:Duet.Shared.Contracts;assembly=Duet.Shared"
+             x:Class="Duet.App.Pages.BudgetPage"
+             x:DataType="vm:BudgetViewModel"
+             Title="Бюджет">
+    <ScrollView>
+        <VerticalStackLayout Padding="16,12,16,24" Spacing="12" MaximumWidthRequest="520" HorizontalOptions="Center">
+
+            <Border Style="{StaticResource HeroCard}" Padding="18,16">
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="НАШ БЮДЖЕТ" Style="{StaticResource Eyebrow}" />
+                    <Label Text="Траты вдвоём ♡" Style="{StaticResource PageTitle}" />
+                    <Label Text="Учёт расходов в рублях без лимитов" Style="{StaticResource Caption}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Text="{Binding Error}" TextColor="{AppThemeBinding Light={StaticResource DangerLight}, Dark={StaticResource DangerDark}}"
+                   IsVisible="{Binding Error, Converter={StaticResource NotNullToBool}}" />
+            <Label Text="{Binding Status}" Style="{StaticResource Caption}"
+                   IsVisible="{Binding Status, Converter={StaticResource NotNullToBool}}" />
+
+            <!-- Итог за месяц -->
+            <Border Style="{StaticResource PrimaryTonalCard}" Padding="16">
+                <VerticalStackLayout Spacing="8">
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+                        <Button Grid.Column="0" Text="‹" WidthRequest="40" HeightRequest="40"
+                                Style="{StaticResource IconButton}" Command="{Binding PreviousMonthCommand}" />
+                        <Label Grid.Column="1" Text="{Binding MonthLabel}" Style="{StaticResource SectionTitle}"
+                               HorizontalOptions="Center" VerticalOptions="Center" />
+                        <Button Grid.Column="2" Text="›" WidthRequest="40" HeightRequest="40"
+                                Style="{StaticResource IconButton}" Command="{Binding NextMonthCommand}" />
+                    </Grid>
+                    <Label Text="{Binding MonthTotalText}" FontSize="30" FontAttributes="Bold"
+                           TextColor="{AppThemeBinding Light={StaticResource OnPrimaryContainerLight}, Dark={StaticResource OnPrimaryContainerDark}}" />
+                    <Label Text="{Binding MonthCount, StringFormat='Трат за месяц: {0}'}" Style="{StaticResource Caption}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Добавление траты -->
+            <Border Style="{StaticResource FlatCard}" Padding="14">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Новая трата" Style="{StaticResource SectionTitle}" />
+                    <Entry Text="{Binding AmountText}" Placeholder="Сумма, ₽" Keyboard="Numeric" />
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                        <Entry Grid.Column="0" Text="{Binding CategoryText}" Placeholder="Категория" />
+                        <DatePicker Grid.Column="1" Date="{Binding ExpenseDate}" />
+                    </Grid>
+                    <Entry Text="{Binding NoteText}" Placeholder="Заметка (необязательно)" />
+                    <Button Text="Добавить трату" Style="{StaticResource PrimaryButton}"
+                            Command="{Binding AddCommand}" IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBool}}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Статистика по категориям -->
+            <Label Text="По категориям" Style="{StaticResource SectionTitle}" />
+            <Border Padding="4">
+                <VerticalStackLayout BindableLayout.ItemsSource="{Binding Categories}" Spacing="6">
+                    <BindableLayout.EmptyView>
+                        <Label Text="Категории появятся после первой траты." Style="{StaticResource Caption}" Padding="10,8" />
+                    </BindableLayout.EmptyView>
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="dt:ExpenseCategoryTotalDto">
+                            <Border Style="{StaticResource FlatCard}" Padding="12,8">
+                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                                    <VerticalStackLayout Spacing="2">
+                                        <Label Text="{Binding Category}" FontAttributes="Bold" />
+                                        <Label Text="{Binding Count, StringFormat='трат: {0}'}" Style="{StaticResource Caption}" />
+                                    </VerticalStackLayout>
+                                    <Label Grid.Column="1" Text="{Binding Total, StringFormat='{0:N2} ₽'}"
+                                           FontAttributes="Bold" VerticalOptions="Center" />
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Журнал трат -->
+            <Label Text="Журнал трат" Style="{StaticResource SectionTitle}" />
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Expenses}" Spacing="8">
+                <BindableLayout.EmptyView>
+                    <Border Style="{StaticResource FlatCard}" Padding="16">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="Пока нет трат" Style="{StaticResource SectionTitle}" HorizontalOptions="Center" />
+                            <Label Text="Добавьте первую запись, чтобы вести статистику вместе"
+                                   Style="{StaticResource Caption}" HorizontalOptions="Center" />
+                        </VerticalStackLayout>
+                    </Border>
+                </BindableLayout.EmptyView>
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="vm:ExpenseItem">
+                        <Border Style="{StaticResource FlatCard}" Padding="12,10">
+                            <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="10">
+                                <VerticalStackLayout Spacing="2">
+                                    <Label Text="{Binding Subtitle}" FontAttributes="Bold" LineBreakMode="TailTruncation" />
+                                    <Label Text="{Binding DateText}" Style="{StaticResource Caption}" />
+                                    <Label Text="{Binding AuthorText}" Style="{StaticResource Caption}" />
+                                </VerticalStackLayout>
+                                <Label Grid.Column="1" Text="{Binding AmountText}" FontAttributes="Bold"
+                                       VerticalOptions="Center" />
+                                <Button Grid.Column="2" Text="✕" WidthRequest="36" HeightRequest="36"
+                                        Style="{StaticResource IconButton}" VerticalOptions="Center"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:BudgetViewModel}}, Path=DeleteCommand}"
+                                        CommandParameter="{Binding Expense}" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

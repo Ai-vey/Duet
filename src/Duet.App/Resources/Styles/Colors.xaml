@@ -1,0 +1,99 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!-- Тональная палитра Material 3: пыльная роза + лаванда + персик.
+         Светлая и тёмная темы построены на ролях surface / container / on-*,
+         чтобы сохранить контраст и мягкую парную идентичность. -->
+
+    <!-- Базовые холсты и поверхности -->
+    <Color x:Key="CanvasLight">#FFF8FA</Color>
+    <Color x:Key="CanvasDark">#151118</Color>
+    <Color x:Key="SurfaceLight">#FFFFFF</Color>
+    <Color x:Key="SurfaceDark">#1F1A24</Color>
+    <Color x:Key="SurfaceLowLight">#FDF2F5</Color>
+    <Color x:Key="SurfaceLowDark">#27202D</Color>
+    <Color x:Key="SurfaceHighLight">#F7E7EE</Color>
+    <Color x:Key="SurfaceHighDark">#332940</Color>
+
+    <!-- Primary: роза -->
+    <Color x:Key="PrimaryLight">#B44B72</Color>
+    <Color x:Key="PrimaryDark">#F2A9C4</Color>
+    <Color x:Key="OnPrimaryLight">#FFFFFF</Color>
+    <Color x:Key="OnPrimaryDark">#4A112D</Color>
+    <Color x:Key="PrimaryContainerLight">#F9DCE6</Color>
+    <Color x:Key="PrimaryContainerDark">#6A2E4B</Color>
+    <Color x:Key="OnPrimaryContainerLight">#651B3D</Color>
+    <Color x:Key="OnPrimaryContainerDark">#FFD8E6</Color>
+
+    <!-- Secondary: лаванда -->
+    <Color x:Key="SecondaryLight">#6B5FA8</Color>
+    <Color x:Key="SecondaryDark">#C9BEF5</Color>
+    <Color x:Key="SecondaryContainerLight">#EAE5FA</Color>
+    <Color x:Key="SecondaryContainerDark">#3E3458</Color>
+    <Color x:Key="OnSecondaryContainerLight">#2E225E</Color>
+    <Color x:Key="OnSecondaryContainerDark">#E9E3FF</Color>
+
+    <!-- Tertiary: персик -->
+    <Color x:Key="TertiaryLight">#C47752</Color>
+    <Color x:Key="TertiaryDark">#F3B593</Color>
+    <Color x:Key="TertiaryContainerLight">#FCE8DC</Color>
+    <Color x:Key="TertiaryContainerDark">#5B3928</Color>
+    <Color x:Key="OnTertiaryContainerLight">#6B3319</Color>
+    <Color x:Key="OnTertiaryContainerDark">#FFDAC6</Color>
+
+    <!-- Текст и обводки -->
+    <Color x:Key="OnSurfaceLight">#33242E</Color>
+    <Color x:Key="OnSurfaceDark">#F5ECF1</Color>
+    <Color x:Key="OnSurfaceVariantLight">#75656F</Color>
+    <Color x:Key="OnSurfaceVariantDark">#C9B9C5</Color>
+    <Color x:Key="OutlineLight">#DCC9D2</Color>
+    <Color x:Key="OutlineDark">#4C3F52</Color>
+    <Color x:Key="OutlineVariantLight">#F0E2E8</Color>
+    <Color x:Key="OutlineVariantDark">#362C3C</Color>
+
+    <!-- Семантические цвета -->
+    <Color x:Key="SuccessLight">#3E8E72</Color>
+    <Color x:Key="SuccessDark">#8FD8BC</Color>
+    <Color x:Key="SuccessContainerLight">#DDF3E9</Color>
+    <Color x:Key="SuccessContainerDark">#205040</Color>
+    <Color x:Key="OnSuccessContainerLight">#174E3B</Color>
+    <Color x:Key="OnSuccessContainerDark">#D5F5E8</Color>
+    <Color x:Key="DangerLight">#C4465A</Color>
+    <Color x:Key="DangerDark">#F19CA6</Color>
+    <Color x:Key="DangerContainerLight">#FCE3E7</Color>
+    <Color x:Key="DangerContainerDark">#632936</Color>
+    <Color x:Key="OnDangerContainerLight">#731729</Color>
+    <Color x:Key="OnDangerContainerDark">#FFD6DC</Color>
+
+    <!-- Совместимость с существующими ключами разметки -->
+    <Color x:Key="Primary">#B44B72</Color>
+    <Color x:Key="PrimaryButton">#B44B72</Color>
+    <Color x:Key="PrimarySoftLight">#F9DCE6</Color>
+    <Color x:Key="PrimarySoftDark">#6A2E4B</Color>
+    <Color x:Key="Secondary">#6B5FA8</Color>
+    <Color x:Key="SecondaryDarkTheme">#C9BEF5</Color>
+    <Color x:Key="SecondarySoftLight">#EAE5FA</Color>
+    <Color x:Key="SecondarySoftDark">#3E3458</Color>
+    <Color x:Key="Accent">#C47752</Color>
+    <Color x:Key="AccentSoftLight">#FCE8DC</Color>
+    <Color x:Key="AccentSoftDark">#5B3928</Color>
+    <Color x:Key="Success">#3E8E72</Color>
+    <Color x:Key="SuccessSoftLight">#DDF3E9</Color>
+    <Color x:Key="OnPrimary">#FFFFFF</Color>
+    <Color x:Key="Danger">#C4465A</Color>
+    <Color x:Key="DangerDarkTheme">#F19CA6</Color>
+    <Color x:Key="DangerSoftLight">#FCE3E7</Color>
+    <Color x:Key="DangerSoftDark">#632936</Color>
+    <Color x:Key="BgLight">#FFF8FA</Color>
+    <Color x:Key="BgDark">#151118</Color>
+    <Color x:Key="SurfaceAltLight">#FDF2F5</Color>
+    <Color x:Key="SurfaceAltDark">#27202D</Color>
+    <Color x:Key="TextLight">#33242E</Color>
+    <Color x:Key="TextDark">#F5ECF1</Color>
+    <Color x:Key="MutedLight">#75656F</Color>
+    <Color x:Key="MutedDark">#C9B9C5</Color>
+    <Color x:Key="BorderLight">#F0E2E8</Color>
+    <Color x:Key="BorderDark">#362C3C</Color>
+
+</ResourceDictionary>

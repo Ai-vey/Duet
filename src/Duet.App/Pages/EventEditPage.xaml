@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Duet.App.ViewModels"
+             x:Class="Duet.App.Pages.EventEditPage"
+             x:DataType="vm:EventEditViewModel"
+             Title="Событие">
+    <ScrollView>
+        <VerticalStackLayout Padding="16,12,16,24" Spacing="14" MaximumWidthRequest="480" HorizontalOptions="Center">
+
+            <Border Padding="16">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="О СОБЫТИИ" Style="{StaticResource Eyebrow}" />
+                    <Label Text="Название" Style="{StaticResource SectionLabel}" />
+                    <Entry Text="{Binding Title}" Placeholder="Годовщина, свидание, дата..." />
+                    <Label Text="Описание" Style="{StaticResource SectionLabel}" Margin="0,6,0,0" />
+                    <Editor Text="{Binding Description}" HeightRequest="80" Placeholder="Необязательно" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Padding="16">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="ДАТА И МЕСТО" Style="{StaticResource Eyebrow}" />
+                    <HorizontalStackLayout Spacing="10">
+                        <Switch IsToggled="{Binding IsAllDay}" />
+                        <Label Text="Весь день" VerticalOptions="Center" />
+                    </HorizontalStackLayout>
+                    <DatePicker Date="{Binding StartDate}" />
+                    <TimePicker Time="{Binding StartTime}" IsVisible="{Binding IsAllDay, Converter={StaticResource InverseBool}}" />
+                    <Label Text="Место" Style="{StaticResource SectionLabel}" Margin="0,6,0,0" />
+                    <Entry Text="{Binding Location}" Placeholder="Необязательно" />
+                    <HorizontalStackLayout Spacing="10" Margin="0,4,0,0">
+                        <Switch IsToggled="{Binding RepeatYearly}" />
+                        <Label Text="Повторять каждый год" VerticalOptions="Center" />
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Text="{Binding Error}" TextColor="{AppThemeBinding Light={StaticResource DangerLight}, Dark={StaticResource DangerDark}}"
+                   IsVisible="{Binding Error, Converter={StaticResource NotNullToBool}}" />
+
+            <Button Text="Сохранить" Style="{StaticResource PrimaryButton}"
+                    Command="{Binding SaveCommand}" IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBool}}" Margin="0,6,0,0" />
+            <Button Text="Удалить" Style="{StaticResource DangerButton}"
+                    Command="{Binding DeleteCommand}" IsVisible="{Binding IsNew, Converter={StaticResource InverseBool}}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

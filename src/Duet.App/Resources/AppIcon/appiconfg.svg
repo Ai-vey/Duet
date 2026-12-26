@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg width="456" height="456" viewBox="0 0 456 456" version="1.1" xmlns="http://www.w3.org/2000/svg">
+    <!-- Два переплетённых круга (двое) и сердечко на пересечении -->
+    <circle cx="176" cy="228" r="108" fill="#E88BA3" opacity="0.88" />
+    <circle cx="280" cy="228" r="108" fill="#9A8DD4" opacity="0.86" />
+    <path d="M 228 274 C 190 248 184 214 207 196 C 222 184 240 190 248 206 C 256 190 274 184 289 196 C 312 214 306 248 268 274 L 248 290 Z"
+          fill="#FDF8F8" />
+</svg>

@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Duet.App.ViewModels"
+             x:Class="Duet.App.Pages.CalendarPage"
+             x:DataType="vm:CalendarViewModel"
+             Title="Календарь">
+    <Grid RowDefinitions="Auto,Auto,*,Auto,*" Padding="16,10" RowSpacing="8">
+
+        <!-- Месяц и навигация -->
+        <Border Grid.Row="0" Style="{StaticResource HeroCard}" Padding="14,12">
+            <Grid ColumnDefinitions="*,Auto,Auto,Auto" ColumnSpacing="8">
+                <VerticalStackLayout Spacing="0" VerticalOptions="Center">
+                    <Label Text="НАШИ ДАТЫ" Style="{StaticResource Eyebrow}" />
+                    <Label Text="{Binding MonthLabel}" FontSize="18" FontFamily="ManropeBold" LineBreakMode="NoWrap" />
+                </VerticalStackLayout>
+                <Button Grid.Column="1" Style="{StaticResource IconButton}" Text="" CornerRadius="22"
+                        ImageSource="{AppThemeBinding Light={StaticResource IcChevronLeftPrimaryLight}, Dark={StaticResource IcChevronLeftPrimaryDark}}"
+                        Command="{Binding PrevMonthCommand}" />
+                <Button Grid.Column="2" Style="{StaticResource IconButton}" Text="" CornerRadius="22"
+                        ImageSource="{AppThemeBinding Light={StaticResource IcChevronRightPrimaryLight}, Dark={StaticResource IcChevronRightPrimaryDark}}"
+                        Command="{Binding NextMonthCommand}" />
+                <Button Grid.Column="3" Style="{StaticResource ChipButton}" Text="Сегодня"
+                        VerticalOptions="Center" Command="{Binding TodayCommand}" />
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="1" ColumnDefinitions="*,*,*,*,*,*,*" Padding="4,4">
+            <Label Grid.Column="0" Text="Пн" Style="{StaticResource SectionLabel}" HorizontalTextAlignment="Center" />
+            <Label Grid.Column="1" Text="Вт" Style="{StaticResource SectionLabel}" HorizontalTextAlignment="Center" />
+            <Label Grid.Column="2" Text="Ср" Style="{StaticResource SectionLabel}" HorizontalTextAlignment="Center" />
+            <Label Grid.Column="3" Text="Чт" Style="{StaticResource SectionLabel}" HorizontalTextAlignment="Center" />
+            <Label Grid.Column="4" Text="Пт" Style="{StaticResource SectionLabel}" HorizontalTextAlignment="Center" />
+            <Label Grid.Column="5" Text="Сб" Style="{StaticResource SectionLabel}" HorizontalTextAlignment="Center" />
+            <Label Grid.Column="6" Text="Вс" Style="{StaticResource SectionLabel}" HorizontalTextAlignment="Center" />
+        </Grid>
+
+        <CollectionView Grid.Row="2" ItemsSource="{Binding Days}" Margin="0,2">
+            <CollectionView.ItemsLayout>
+                <GridItemsLayout Orientation="Vertical" Span="7" HorizontalItemSpacing="4" VerticalItemSpacing="4" />
+            </CollectionView.ItemsLayout>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="vm:CalendarDay">
+                    <Border Padding="2" StrokeThickness="0" StrokeShape="RoundRectangle 20"
+                            BackgroundColor="Transparent">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnDayTapped" />
+                        </Border.GestureRecognizers>
+                        <Border.Triggers>
+                            <DataTrigger TargetType="Border" Binding="{Binding IsSelected}" Value="True">
+                                <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}" />
+                            </DataTrigger>
+                        </Border.Triggers>
+                        <VerticalStackLayout Spacing="2" VerticalOptions="Center" HorizontalOptions="Center">
+                            <Label Text="{Binding Day}" HorizontalTextAlignment="Center" FontSize="14" WidthRequest="36">
+                                <Label.Triggers>
+                                    <DataTrigger TargetType="Label" Binding="{Binding IsToday}" Value="True">
+                                        <Setter Property="FontFamily" Value="ManropeBold" />
+                                        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}" />
+                                    </DataTrigger>
+                                    <!-- Выбранный день перекрывает подсветку «сегодня», чтобы цифра не сливалась с фоном. -->
+                                    <DataTrigger TargetType="Label" Binding="{Binding IsSelected}" Value="True">
+                                        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource OnPrimaryLight}, Dark={StaticResource OnPrimaryDark}}" />
+                                        <Setter Property="FontFamily" Value="ManropeBold" />
+                                    </DataTrigger>
+                                </Label.Triggers>
+                            </Label>
+                            <BoxView WidthRequest="4" HeightRequest="4" CornerRadius="2" HorizontalOptions="Center"
+                                     Color="{AppThemeBinding Light={StaticResource SecondaryLight}, Dark={StaticResource SecondaryDark}}"
+                                     IsVisible="{Binding EventCount, Converter={StaticResource PositiveInt}}" />
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Grid Grid.Row="3" ColumnDefinitions="*,Auto" Padding="4,2">
+            <Label Text="События дня" Style="{StaticResource SectionTitle}" VerticalOptions="Center" />
+            <Button Grid.Column="1" Style="{StaticResource IconButton}" Clicked="OnAddClicked"
+                    ImageSource="{AppThemeBinding Light={StaticResource IcPlusPrimaryLight}, Dark={StaticResource IcPlusPrimaryDark}}" />
+        </Grid>
+
+        <CollectionView Grid.Row="4" ItemsSource="{Binding DayEvents}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="vm:CalendarEventItem">
+                    <Border Margin="0,4" Padding="14,12" StrokeShape="RoundRectangle 20">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnEventTapped" />
+                        </Border.GestureRecognizers>
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                            <Border Grid.Column="0" Style="{StaticResource PrimaryPill}" MinimumWidthRequest="68"
+                                    Padding="10,6" VerticalOptions="Center">
+                                <Label Text="{Binding TimeLabel}" HorizontalTextAlignment="Center" FontAttributes="Bold" FontSize="12"
+                                       TextColor="{AppThemeBinding Light={StaticResource OnPrimaryContainerLight}, Dark={StaticResource OnPrimaryContainerDark}}" />
+                            </Border>
+                            <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                                <Label Text="{Binding Event.Title}" FontAttributes="Bold" FontSize="15" />
+                                <Label Text="{Binding Event.Location}" Style="{StaticResource Caption}"
+                                       IsVisible="{Binding Event.Location, Converter={StaticResource NotNullToBool}}" />
+                            </VerticalStackLayout>
+                            <Image Grid.Column="2" Style="{StaticResource IcChevronRightMuted}"
+                                   WidthRequest="18" HeightRequest="18" VerticalOptions="Center" />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+            <CollectionView.EmptyView>
+                <Border Style="{StaticResource FlatCard}" Margin="0,10" Padding="18">
+                    <VerticalStackLayout Spacing="8">
+                        <Image Style="{StaticResource IcCalendarSecondary}" WidthRequest="26" HeightRequest="26"
+                               HorizontalOptions="Center" />
+                        <Label Text="В этот день событий нет · можно придумать что-то вдвоём ♡"
+                               HorizontalOptions="Center" Style="{StaticResource Caption}" />
+                    </VerticalStackLayout>
+                </Border>
+            </CollectionView.EmptyView>
+        </CollectionView>
+    </Grid>
+</ContentPage>

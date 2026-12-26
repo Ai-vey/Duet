@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                    xmlns:conv="clr-namespace:Duet.App.Converters">
+    <conv:InverseBoolConverter x:Key="InverseBool" />
+    <conv:NotNullToBoolConverter x:Key="NotNullToBool" />
+    <conv:ModeEqualsConverter x:Key="ModeEquals" />
+    <conv:DueTextConverter x:Key="DueText" />
+    <conv:AssigneeTextConverter x:Key="AssigneeText" />
+    <conv:JointProgressConverter x:Key="JointProgress" />
+    <conv:PriorityColorConverter x:Key="PriorityColor" />
+    <conv:ParentIndentConverter x:Key="ParentIndent" />
+    <conv:PositiveIntToBoolConverter x:Key="PositiveInt" />
+    <conv:MineAlignConverter x:Key="MineAlign" />
+    <conv:MineBackgroundConverter x:Key="MineBackground" />
+    <conv:PercentConverter x:Key="PercentConverter" />
+    <conv:CheckMarkConverter x:Key="CheckMark" />
+</ResourceDictionary>

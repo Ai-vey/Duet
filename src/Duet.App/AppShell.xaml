@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:pages="clr-namespace:Duet.App.Pages"
+       x:Class="Duet.App.AppShell"
+       Title="Duet"
+       Shell.FlyoutBehavior="Disabled"
+       Shell.BackgroundColor="{AppThemeBinding Light={StaticResource CanvasLight}, Dark={StaticResource CanvasDark}}"
+       Shell.ForegroundColor="{AppThemeBinding Light={StaticResource OnSurfaceLight}, Dark={StaticResource OnSurfaceDark}}"
+       Shell.TitleColor="{AppThemeBinding Light={StaticResource OnSurfaceLight}, Dark={StaticResource OnSurfaceDark}}"
+       Shell.TabBarBackgroundColor="{AppThemeBinding Light={StaticResource SurfaceLight}, Dark={StaticResource SurfaceDark}}"
+       Shell.TabBarForegroundColor="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}"
+       Shell.TabBarTitleColor="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}"
+       Shell.TabBarUnselectedColor="{AppThemeBinding Light={StaticResource OnSurfaceVariantLight}, Dark={StaticResource OnSurfaceVariantDark}}">
+
+    <TabBar Route="main">
+        <ShellContent Title="Чат" Route="chat" Icon="ic_tab_chat.svg" ContentTemplate="{DataTemplate pages:ChatPage}" />
+        <ShellContent Title="Задачи" Route="tasks" Icon="ic_tab_tasks.svg" ContentTemplate="{DataTemplate pages:TasksPage}" />
+        <ShellContent Title="Календарь" Route="calendar" Icon="ic_tab_calendar.svg" ContentTemplate="{DataTemplate pages:CalendarPage}" />
+        <ShellContent Title="Бюджет" Route="budget" Icon="ic_tab_budget.svg" ContentTemplate="{DataTemplate pages:BudgetPage}" />
+        <ShellContent Title="Ещё" Route="settings" Icon="ic_tab_more.svg" ContentTemplate="{DataTemplate pages:SettingsPage}" />
+    </TabBar>
+</Shell>

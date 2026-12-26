@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Тональная тема Duet поверх стандартной темы MAUI.
+         Задаёт цвета системных панелей и форму полей ввода. -->
+    <style name="Duet.MainTheme" parent="Maui.SplashTheme">
+        <item name="android:windowBackground">@color/duet_status_bar</item>
+        <item name="android:statusBarColor">@color/duet_status_bar</item>
+        <item name="android:navigationBarColor">@color/duet_navigation_bar</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:editTextBackground">@drawable/duet_input</item>
+        <item name="colorPrimary">@color/colorPrimary</item>
+        <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
+        <item name="colorAccent">@color/colorAccent</item>
+    </style>
+</resources>

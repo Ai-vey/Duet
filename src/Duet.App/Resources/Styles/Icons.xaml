@@ -1,0 +1,506 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+    <!-- Векторные иконки: светлая и тёмная темы. -->
+    <FileImageSource x:Key="IcArchivePrimaryLight" File="ic_archive_primary_light.svg" />
+    <FileImageSource x:Key="IcArchivePrimaryDark" File="ic_archive_primary_dark.svg" />
+    <Style x:Key="IcArchivePrimary" TargetType="Image">
+        <Setter Property="Source" Value="{AppThemeBinding Light={StaticResource IcArchivePrimaryLight}, Dark={StaticResource IcArchivePrimaryDark}}" />
+    </Style>
+    <Style x:Key="BtnIcArchivePrimary" TargetType="Button">
+        <Setter Property="ImageSource" Value="{AppThemeBinding Light={StaticResource IcArchivePrimaryLight}, Dark={StaticResource IcArchivePrimaryDark}}" />
+    </Style>
+    <FileImageSource x:Key="IcArchiveSecondaryLight" File="ic_archive_secondary_light.svg" />
+    <FileImageSource x:Key="IcArchiveSecondaryDark" File="ic_archive_secondary_dark.svg" />
+    <Style x:Key="IcArchiveSecondary" TargetType="Image">
+        <Setter Property="Source" Value="{AppThemeBinding Light={StaticResource IcArchiveSecondaryLight}, Dark={StaticResource IcArchiveSecondaryDark}}" />
+    </Style>
+    <Style x:Key="BtnIcArchiveSecondary" TargetType="Button">
+        <Setter Property="ImageSource" Value="{AppThemeBinding Light={StaticResource IcArchiveSecondaryLight}, Dark={StaticResource IcArchiveSecondaryDark}}" />
+    </Style>
+    <FileImageSource x:Key="IcArrowRightPrimaryLight" File="ic_arrow_right_primary_light.svg" />
+    <FileImageSource x:Key="IcArrowRightPrimaryDark" File="ic_arrow_right_primary_dark.svg" />
+    <Style x:Key="IcArrowRightPrimary" TargetType="Image">
+        <Setter Property="Source" Value="{AppThemeBinding Light={StaticResource IcArrowRightPrimaryLight}, Dark={StaticResource IcArrowRightPrimaryDark}}" />
+    </Style>
+    <Style x:Key="BtnIcArrowRightPrimary" TargetType="Button">
+        <Setter Property="ImageSource" Value="{AppThemeBinding Light={StaticResource IcArrowRightPrimaryLight}, Dark={StaticResource IcArrowRightPrimaryDark}}" />
+    </Style>
+    <FileImageSource x:Key="IcBellPrimaryLight" File="ic_bell_primary_light.svg" />
+    <FileImageSource x:Key="IcBellPrimaryDark" File="ic_bell_primary_dark.svg" />
+    <Style x:Key="IcBellPrimary" TargetType="Image">
+        <Setter Property="Source" Value="{AppThemeBinding Light={StaticResource IcBellPrimaryLight}, Dark={StaticResource IcBellPrimaryDark}}" />
+    </Style>
+    <Style x:Key="BtnIcBellPrimary" TargetType="Button">
+        <Setter Property="ImageSource" Value="{AppThemeBinding Light={StaticResource IcBellPrimaryLight}, Dark={StaticResource IcBellPrimaryDark}}" />
+    </Style>
+    <FileImageSource x:Key="IcBellSecondaryLight" File="ic_bell_secondary_light.svg" />
+    <FileImageSource x:Key="IcBellSecondaryDark" File="ic_bell_secondary_dark.svg" />
+    <Style x:Key="IcBellSecondary" TargetType="Image">
+        <Setter Property="Source" Value="{AppThemeBinding Light={StaticResource IcBellSecondaryLight}, Dark={StaticResource IcBellSecondaryDark}}" />
+    </Style>
+    <Style x:Key="BtnIcBellSecondary" TargetType="Button">
+        <Setter Property="ImageSource" Value="{AppThemeBinding Light={StaticResource IcBellSecondaryLight}, Dark={StaticResource IcBellSecondaryDark}}" />
+    </Style>
+    <FileImageSource x:Key="IcCalendarPrimaryLight" File="ic_calendar_primary_light.svg" />
+    <FileImageSource x:Key="IcCalendarPrimaryDark" File="ic_calendar_primary_dark.svg" />
+    <Style x:Key="IcCalendarPrimary" TargetType="Image">
+        <Setter Property="Source" Value="{AppThemeBinding Light={StaticResource IcCalendarPrimaryLight}, Dark={StaticResource IcCalendarPrimaryDark}}" />
+    </Style>
+    <Style x:Key="BtnIcCalendarPrimary" TargetType="Button">
+        <Setter Property="ImageSource" Value="{AppThemeBinding Light={StaticResource IcCalendarPrimaryLight}, Dark={StaticResource IcCalendarPrimaryDark}}" />
+    </Style>
+    <FileImageSource x:Key="IcCalendarSecondaryLight" File="ic_calendar_secondary_light.svg" />
+    <FileImageSource x:Key="IcCalendarSecondaryDark" File="ic_calendar_secondary_dark.svg" />
+    <Style x:Key="IcCalendarSecondary" TargetType="Image">
+        <Setter Property="Source" Value="{AppThemeBinding Light={StaticResource IcCalendarSecondaryLight}, Dark={StaticResource IcCalendarSecondaryDark}}" />
+    </Style>
+    <Style x:Key="BtnIcCalendarSecondary" TargetType="Button">
+        <Setter Property="ImageSource" Value="{AppThemeBinding Light={StaticResource IcCalendarSecondaryLight}, Dark={StaticResource IcCalendarSecondaryDark}}" />
+    </Style>
+    <FileImageSource x:Key="IcCameraMutedLight" File="ic_camera_muted_light.svg" />
+    <FileImageSource x:Key="IcCameraMutedDark" File="ic_camera_muted_dark.svg" />
+    <Style x:Key="IcCameraMuted" TargetType="Image">
+        <Setter Property="Source" Value="{AppThemeBinding Light={StaticResource IcCameraMutedLight}, Dark={StaticResource IcCameraMutedDark}}" />
+    </Style>
+    <Style x:Key="BtnIcCameraMuted" TargetType="Button">
+        <Setter Property="ImageSource" Value="{AppThemeBinding Light={StaticResource IcCameraMutedLight}, Dark={StaticResource IcCameraMutedDark}}" />
+    </Style>
+    <FileImageSource x:Key="IcCameraPrimaryLight" File="ic_camera_primary_light.svg" />
+    <FileImageSource x:Key="IcCameraPrimaryDark" File="ic_camera_primary_dark.svg" />
+    <Style x:Key="IcCameraPrimary" TargetType="Image">
+        <Setter Property="Source" Value="{AppThemeBinding Light={StaticResource IcCameraPrimaryLight}, Dark={StaticResource IcCameraPrimaryDark}}" />
+    </Style>
+    <Style x:Key="BtnIcCameraPrimary" TargetType="Button">
+        <Setter Property="ImageSource" Value="{AppThemeBinding Light={StaticResource IcCameraPrimaryLight}, Dark={StaticResource IcCameraPrimaryDark}}" />
+    </Style>
+    <FileImageSource x:Key="IcChatPrimaryLight" File="ic_chat_primary_light.svg" />
+    <FileImageSource x:Key="IcChatPrimaryDark" File="ic_chat_primary_dark.svg" />
+    <Style x:Key="IcChatPrimary" TargetType="Image">
+        <Setter Property="Source" Value="{AppThemeBinding Light={StaticResource IcChatPrimaryLight}, Dark={StaticResource IcChatPrimaryDark}}" />
+    </Style>
+    <Style x:Key="BtnIcChatPrimary" TargetType="Button">
+        <Setter Property="ImageSource" Value="{AppThemeBinding Light={StaticResource IcChatPrimaryLight}, Dark={StaticResource IcChatPrimaryDark}}" />
+    </Style>
+    <FileImageSource x:Key="IcChatSecondaryLight" File="ic_chat_secondary_light.svg" />
+    <FileImageSource x:Key="IcChatSecondaryDark" File="ic_chat_secondary_dark.svg" />
+    <Style x:Key="IcChatSecondary" TargetType="Image">
+        <Setter Property="Source" Value="{AppThemeBinding Light={StaticResource IcChatSecondaryLight}, Dark={StaticResource IcChatSecondaryDark}}" />
+    </Style>
+    <Style x:Key="BtnIcChatSecondary" TargetType="Button">
+        <Setter Property="ImageSource" Value="{AppThemeBinding Light={StaticResource IcChatSecondaryLight}, Dark={StaticResource IcChatSecondaryDark}}" />
+    </Style>
+    <FileImageSource x:Key="IcCheckOnprimaryLight" File="ic_check_onprimary_light.svg" />
+    <FileImageSource x:Key="IcCheckOnprimaryDark" File="ic_check_onprimary_dark.svg" />
+    <Style x:Key="IcCheckOnprimary" TargetType="Image">
+        <Setter Property="Source" Value="{AppThemeBinding Light={StaticResource IcCheckOnprimaryLight}, Dark={StaticResource IcCheckOnprimaryDark}}" />
+    </Style>
+    <Style x:Key="BtnIcCheckOnprimary" TargetType="Button">
+        <Setter Property="ImageSource" Value="{AppThemeBinding Light={StaticResource IcCheckOnprimaryLight}, Dark={StaticResource IcCheckOnprimaryDark}}" />
+    </Style>
+    <FileImageSource x:Key="IcCheckPrimaryLight" File="ic_check_primary_light.svg" />
+    <FileImageSource x:Key="IcCheckPrimaryDark" File="ic_check_primary_dark.svg" />
+    <Style x:Key="IcCheckPrimary" TargetType="Image">
+        <Setter Property="Source" Value="{AppThemeBinding Light={StaticResource IcCheckPrimaryLight}, Dark={StaticResource IcCheckPrimaryDark}}" />
+    </Style>
+    <Style x:Key="BtnIcCheckPrimary" TargetType="Button">
+        <Setter Property="ImageSource" Value="{AppThemeBinding Light={StaticResource IcCheckPrimaryLight}, Dark={StaticResource IcCheckPrimaryDark}}" />
+    </Style>
+    <FileImageSource x:Key="IcCheckSuccessLight" File="ic_check_success_light.svg" />
+    <FileImageSource x:Key="IcCheckSuccessDark" File="ic_check_success_dark.svg" />
+    <Style x:Key="IcCheckSuccess" TargetType="Image">
+        <Setter Property="Source" Value="{AppThemeBinding Light={StaticResource IcCheckSuccessLight}, Dark={StaticResource IcCheckSuccessDark}}" />
+    </Style>
+    <Style x:Key="BtnIcCheckSuccess" TargetType="Button">
+        <Setter Property="ImageSource" Value="{AppThemeBinding Light={StaticResource IcCheckSuccessLight}, Dark={StaticResource IcCheckSuccessDark}}" />
+    </Style>
+    <FileImageSource x:Key="IcChevronDownMutedLight" File="ic_chevron_down_muted_light.svg" />
+    <FileImageSource x:Key="IcChevronDownMutedDark" File="ic_chevron_down_muted_dark.svg" />
+    <Style x:Key="IcChevronDownMuted" TargetType="Image">
+        <Setter Property="Source" Value="{AppThemeBinding Light={StaticResource IcChevronDownMutedLight}, Dark={StaticResource IcChevronDownMutedDark}}" />
+    </Style>
+    <Style x:Key="BtnIcChevronDownMuted" TargetType="Button">
+        <Setter Property="ImageSource" Value="{AppThemeBinding Light={StaticResource IcChevronDownMutedLight}, Dark={StaticResource IcChevronDownMutedDark}}" />
+    </Style>
+    <FileImageSource x:Key="IcChevronDownPrimaryLight" File="ic_chevron_down_primary_light.svg" />
+    <FileImageSource x:Key="IcChevronDownPrimaryDark" File="ic_chevron_down_primary_dark.svg" />
+    <Style x:Key="IcChevronDownPrimary" TargetType="Image">
+        <Setter Property="Source" Value="{AppThemeBinding Light={StaticResource IcChevronDownPrimaryLight}, Dark={StaticResource IcChevronDownPrimaryDark}}" />
+    </Style>
+    <Style x:Key="BtnIcChevronDownPrimary" TargetType="Button">
+        <Setter Property="ImageSource" Value="{AppThemeBinding Light={StaticResource IcChevronDownPrimaryLight}, Dark={StaticResource IcChevronDownPrimaryDark}}" />
+    </Style>
+    <FileImageSource x:Key="IcChevronLeftPrimaryLight" File="ic_chevron_left_primary_light.svg" />
+    <FileImageSource x:Key="IcChevronLeftPrimaryDark" File="ic_chevron_left_primary_dark.svg" />
+    <Style x:Key="IcChevronLeftPrimary" TargetType="Image">
+        <Setter Property="Source" Value="{AppThemeBinding Light={StaticResource IcChevronLeftPrimaryLight}, Dark={StaticResource IcChevronLeftPrimaryDark}}" />
+    </Style>
+    <Style x:Key="BtnIcChevronLeftPrimary" TargetType="Button">
+        <Setter Property="ImageSource" Value="{AppThemeBinding Light={StaticResource IcChevronLeftPrimaryLight}, Dark={StaticResource IcChevronLeftPrimaryDark}}" />
+    </Style>
+    <FileImageSource x:Key="IcChevronRightMutedLight" File="ic_chevron_right_muted_light.svg" />
+    <FileImageSource x:Key="IcChevronRightMutedDark" File="ic_chevron_right_muted_dark.svg" />
+    <Style x:Key="IcChevronRightMuted" TargetType="Image">
+        <Setter Property="Source" Value="{AppThemeBinding Light={StaticResource IcChevronRightMutedLight}, Dark={StaticResource IcChevronRightMutedDark}}" />
+    </Style>
+    <Style x:Key="BtnIcChevronRightMuted" TargetType="Button">
+        <Setter Property="ImageSource" Value="{AppThemeBinding Light={StaticResource IcChevronRightMutedLight}, Dark={StaticResource IcChevronRightMutedDark}}" />
+    </Style>
+    <FileImageSource x:Key="IcChevronRightPrimaryLight" File="ic_chevron_right_primary_light.svg" />
+    <FileImageSource x:Key="IcChevronRightPrimaryDark" File="ic_chevron_right_primary_dark.svg" />
+    <Style x:Key="IcChevronRightPrimary" TargetType="Image">
+        <Setter Property="Source" Value="{AppThemeBinding Light={StaticResource IcChevronRightPrimaryLight}, Dark={StaticResource IcChevronRightPrimaryDark}}" />
+    </Style>
+    <Style x:Key="BtnIcChevronRightPrimary" TargetType="Button">
+        <Setter Property="ImageSource" Value="{AppThemeBinding Light={StaticResource IcChevronRightPrimaryLight}, Dark={StaticResource IcChevronRightPrimaryDark}}" />
+    </Style>
+    <FileImageSource x:Key="IcCloseMutedLight" File="ic_close_muted_light.svg" />
+    <FileImageSource x:Key="IcCloseMutedDark" File="ic_close_muted_dark.svg" />
+    <Style x:Key="IcCloseMuted" TargetType="Image">
+        <Setter Property="Source" Value="{AppThemeBinding Light={StaticResource IcCloseMutedLight}, Dark={StaticResource IcCloseMutedDark}}" />
+    </Style>
+    <Style x:Key="BtnIcCloseMuted" TargetType="Button">
+        <Setter Property="ImageSource" Value="{AppThemeBinding Light={StaticResource IcCloseMutedLight}, Dark={StaticResource IcCloseMutedDark}}" />
+    </Style>
+    <FileImageSource x:Key="IcClosePrimaryLight" File="ic_close_primary_light.svg" />
+    <FileImageSource x:Key="IcClosePrimaryDark" File="ic_close_primary_dark.svg" />
+    <Style x:Key="IcClosePrimary" TargetType="Image">
+        <Setter Property="Source" Value="{AppThemeBinding Light={StaticResource IcClosePrimaryLight}, Dark={StaticResource IcClosePrimaryDark}}" />
+    </Style>
+    <Style x:Key="BtnIcClosePrimary" TargetType="Button">
+        <Setter Property="ImageSource" Value="{AppThemeBinding Light={StaticResource IcClosePrimaryLight}, Dark={StaticResource IcClosePrimaryDark}}" />
+    </Style>
+    <FileImageSource x:Key="IcHeartOnprimaryLight" File="ic_heart_onprimary_light.svg" />
+    <FileImageSource x:Key="IcHeartOnprimaryDark" File="ic_heart_onprimary_dark.svg" />
+    <Style x:Key="IcHeartOnprimary" TargetType="Image">
+        <Setter Property="Source" Value="{AppThemeBinding Light={StaticResource IcHeartOnprimaryLight}, Dark={StaticResource IcHeartOnprimaryDark}}" />
+    </Style>
+    <Style x:Key="BtnIcHeartOnprimary" TargetType="Button">
+        <Setter Property="ImageSource" Value="{AppThemeBinding Light={StaticResource IcHeartOnprimaryLight}, Dark={StaticResource IcHeartOnprimaryDark}}" />
+    </Style>
+    <FileImageSource x:Key="IcHeartPrimaryLight" File="ic_heart_primary_light.svg" />
+    <FileImageSource x:Key="IcHeartPrimaryDark" File="ic_heart_primary_dark.svg" />
+    <Style x:Key="IcHeartPrimary" TargetType="Image">
+        <Setter Property="Source" Value="{AppThemeBinding Light={StaticResource IcHeartPrimaryLight}, Dark={StaticResource IcHeartPrimaryDark}}" />
+    </Style>
+    <Style x:Key="BtnIcHeartPrimary" TargetType="Button">
+        <Setter Property="ImageSource" Value="{AppThemeBinding Light={StaticResource IcHeartPrimaryLight}, Dark={StaticResource IcHeartPrimaryDark}}" />
+    </Style>
+    <FileImageSource x:Key="IcHeartSecondaryLight" File="ic_heart_secondary_light.svg" />
+    <FileImageSource x:Key="IcHeartSecondaryDark" File="ic_heart_secondary_dark.svg" />
+    <Style x:Key="IcHeartSecondary" TargetType="Image">
+        <Setter Property="Source" Value="{AppThemeBinding Light={StaticResource IcHeartSecondaryLight}, Dark={StaticResource IcHeartSecondaryDark}}" />
+    </Style>
+    <Style x:Key="BtnIcHeartSecondary" TargetType="Button">
+        <Setter Property="ImageSource" Value="{AppThemeBinding Light={StaticResource IcHeartSecondaryLight}, Dark={StaticResource IcHeartSecondaryDark}}" />
+    </Style>
+    <FileImageSource x:Key="IcInfoMutedLight" File="ic_info_muted_light.svg" />
+    <FileImageSource x:Key="IcInfoMutedDark" File="ic_info_muted_dark.svg" />
+    <Style x:Key="IcInfoMuted" TargetType="Image">
+        <Setter Property="Source" Value="{AppThemeBinding Light={StaticResource IcInfoMutedLight}, Dark={StaticResource IcInfoMutedDark}}" />
+    </Style>
+    <Style x:Key="BtnIcInfoMuted" TargetType="Button">
+        <Setter Property="ImageSource" Value="{AppThemeBinding Light={StaticResource IcInfoMutedLight}, Dark={StaticResource IcInfoMutedDark}}" />
+    </Style>
+    <FileImageSource x:Key="IcInfoPrimaryLight" File="ic_info_primary_light.svg" />
+    <FileImageSource x:Key="IcInfoPrimaryDark" File="ic_info_primary_dark.svg" />
+    <Style x:Key="IcInfoPrimary" TargetType="Image">
+        <Setter Property="Source" Value="{AppThemeBinding Light={StaticResource IcInfoPrimaryLight}, Dark={StaticResource IcInfoPrimaryDark}}" />
+    </Style>
+    <Style x:Key="BtnIcInfoPrimary" TargetType="Button">
+        <Setter Property="ImageSource" Value="{AppThemeBinding Light={StaticResource IcInfoPrimaryLight}, Dark={StaticResource IcInfoPrimaryDark}}" />
+    </Style>
+    <FileImageSource x:Key="IcKeyPrimaryLight" File="ic_key_primary_light.svg" />
+    <FileImageSource x:Key="IcKeyPrimaryDark" File="ic_key_primary_dark.svg" />
+    <Style x:Key="IcKeyPrimary" TargetType="Image">
+        <Setter Property="Source" Value="{AppThemeBinding Light={StaticResource IcKeyPrimaryLight}, Dark={StaticResource IcKeyPrimaryDark}}" />
+    </Style>
+    <Style x:Key="BtnIcKeyPrimary" TargetType="Button">
+        <Setter Property="ImageSource" Value="{AppThemeBinding Light={StaticResource IcKeyPrimaryLight}, Dark={StaticResource IcKeyPrimaryDark}}" />
+    </Style>
+    <FileImageSource x:Key="IcKeySecondaryLight" File="ic_key_secondary_light.svg" />
+    <FileImageSource x:Key="IcKeySecondaryDark" File="ic_key_secondary_dark.svg" />
+    <Style x:Key="IcKeySecondary" TargetType="Image">
+        <Setter Property="Source" Value="{AppThemeBinding Light={StaticResource IcKeySecondaryLight}, Dark={StaticResource IcKeySecondaryDark}}" />
+    </Style>
+    <Style x:Key="BtnIcKeySecondary" TargetType="Button">
+        <Setter Property="ImageSource" Value="{AppThemeBinding Light={StaticResource IcKeySecondaryLight}, Dark={StaticResource IcKeySecondaryDark}}" />
+    </Style>
+    <FileImageSource x:Key="IcLinkMutedLight" File="ic_link_muted_light.svg" />
+    <FileImageSource x:Key="IcLinkMutedDark" File="ic_link_muted_dark.svg" />
+    <Style x:Key="IcLinkMuted" TargetType="Image">
+        <Setter Property="Source" Value="{AppThemeBinding Light={StaticResource IcLinkMutedLight}, Dark={StaticResource IcLinkMutedDark}}" />
+    </Style>
+    <Style x:Key="BtnIcLinkMuted" TargetType="Button">
+        <Setter Property="ImageSource" Value="{AppThemeBinding Light={StaticResource IcLinkMutedLight}, Dark={StaticResource IcLinkMutedDark}}" />
+    </Style>
+    <FileImageSource x:Key="IcLinkPrimaryLight" File="ic_link_primary_light.svg" />
+    <FileImageSource x:Key="IcLinkPrimaryDark" File="ic_link_primary_dark.svg" />
+    <Style x:Key="IcLinkPrimary" TargetType="Image">
+        <Setter Property="Source" Value="{AppThemeBinding Light={StaticResource IcLinkPrimaryLight}, Dark={StaticResource IcLinkPrimaryDark}}" />
+    </Style>
+    <Style x:Key="BtnIcLinkPrimary" TargetType="Button">
+        <Setter Property="ImageSource" Value="{AppThemeBinding Light={StaticResource IcLinkPrimaryLight}, Dark={StaticResource IcLinkPrimaryDark}}" />
+    </Style>
+    <FileImageSource x:Key="IcListPrimaryLight" File="ic_list_primary_light.svg" />
+    <FileImageSource x:Key="IcListPrimaryDark" File="ic_list_primary_dark.svg" />
+    <Style x:Key="IcListPrimary" TargetType="Image">
+        <Setter Property="Source" Value="{AppThemeBinding Light={StaticResource IcListPrimaryLight}, Dark={StaticResource IcListPrimaryDark}}" />
+    </Style>
+    <Style x:Key="BtnIcListPrimary" TargetType="Button">
+        <Setter Property="ImageSource" Value="{AppThemeBinding Light={StaticResource IcListPrimaryLight}, Dark={StaticResource IcListPrimaryDark}}" />
+    </Style>
+    <FileImageSource x:Key="IcLockDangerLight" File="ic_lock_danger_light.svg" />
+    <FileImageSource x:Key="IcLockDangerDark" File="ic_lock_danger_dark.svg" />
+    <Style x:Key="IcLockDanger" TargetType="Image">
+        <Setter Property="Source" Value="{AppThemeBinding Light={StaticResource IcLockDangerLight}, Dark={StaticResource IcLockDangerDark}}" />
+    </Style>
+    <Style x:Key="BtnIcLockDanger" TargetType="Button">
+        <Setter Property="ImageSource" Value="{AppThemeBinding Light={StaticResource IcLockDangerLight}, Dark={StaticResource IcLockDangerDark}}" />
+    </Style>
+    <FileImageSource x:Key="IcLockMutedLight" File="ic_lock_muted_light.svg" />
+    <FileImageSource x:Key="IcLockMutedDark" File="ic_lock_muted_dark.svg" />
+    <Style x:Key="IcLockMuted" TargetType="Image">
+        <Setter Property="Source" Value="{AppThemeBinding Light={StaticResource IcLockMutedLight}, Dark={StaticResource IcLockMutedDark}}" />
+    </Style>
+    <Style x:Key="BtnIcLockMuted" TargetType="Button">
+        <Setter Property="ImageSource" Value="{AppThemeBinding Light={StaticResource IcLockMutedLight}, Dark={StaticResource IcLockMutedDark}}" />
+    </Style>
+    <FileImageSource x:Key="IcLockPrimaryLight" File="ic_lock_primary_light.svg" />
+    <FileImageSource x:Key="IcLockPrimaryDark" File="ic_lock_primary_dark.svg" />
+    <Style x:Key="IcLockPrimary" TargetType="Image">
+        <Setter Property="Source" Value="{AppThemeBinding Light={StaticResource IcLockPrimaryLight}, Dark={StaticResource IcLockPrimaryDark}}" />
+    </Style>
+    <Style x:Key="BtnIcLockPrimary" TargetType="Button">
+        <Setter Property="ImageSource" Value="{AppThemeBinding Light={StaticResource IcLockPrimaryLight}, Dark={StaticResource IcLockPrimaryDark}}" />
+    </Style>
+    <FileImageSource x:Key="IcLockSecondaryLight" File="ic_lock_secondary_light.svg" />
+    <FileImageSource x:Key="IcLockSecondaryDark" File="ic_lock_secondary_dark.svg" />
+    <Style x:Key="IcLockSecondary" TargetType="Image">
+        <Setter Property="Source" Value="{AppThemeBinding Light={StaticResource IcLockSecondaryLight}, Dark={StaticResource IcLockSecondaryDark}}" />
+    </Style>
+    <Style x:Key="BtnIcLockSecondary" TargetType="Button">
+        <Setter Property="ImageSource" Value="{AppThemeBinding Light={StaticResource IcLockSecondaryLight}, Dark={StaticResource IcLockSecondaryDark}}" />
+    </Style>
+    <FileImageSource x:Key="IcLogoutDangerLight" File="ic_logout_danger_light.svg" />
+    <FileImageSource x:Key="IcLogoutDangerDark" File="ic_logout_danger_dark.svg" />
+    <Style x:Key="IcLogoutDanger" TargetType="Image">
+        <Setter Property="Source" Value="{AppThemeBinding Light={StaticResource IcLogoutDangerLight}, Dark={StaticResource IcLogoutDangerDark}}" />
+    </Style>
+    <Style x:Key="BtnIcLogoutDanger" TargetType="Button">
+        <Setter Property="ImageSource" Value="{AppThemeBinding Light={StaticResource IcLogoutDangerLight}, Dark={StaticResource IcLogoutDangerDark}}" />
+    </Style>
+    <FileImageSource x:Key="IcLogoutMutedLight" File="ic_logout_muted_light.svg" />
+    <FileImageSource x:Key="IcLogoutMutedDark" File="ic_logout_muted_dark.svg" />
+    <Style x:Key="IcLogoutMuted" TargetType="Image">
+        <Setter Property="Source" Value="{AppThemeBinding Light={StaticResource IcLogoutMutedLight}, Dark={StaticResource IcLogoutMutedDark}}" />
+    </Style>
+    <Style x:Key="BtnIcLogoutMuted" TargetType="Button">
+        <Setter Property="ImageSource" Value="{AppThemeBinding Light={StaticResource IcLogoutMutedLight}, Dark={StaticResource IcLogoutMutedDark}}" />
+    </Style>
+    <FileImageSource x:Key="IcLogoutPrimaryLight" File="ic_logout_primary_light.svg" />
+    <FileImageSource x:Key="IcLogoutPrimaryDark" File="ic_logout_primary_dark.svg" />
+    <Style x:Key="IcLogoutPrimary" TargetType="Image">
+        <Setter Property="Source" Value="{AppThemeBinding Light={StaticResource IcLogoutPrimaryLight}, Dark={StaticResource IcLogoutPrimaryDark}}" />
+    </Style>
+    <Style x:Key="BtnIcLogoutPrimary" TargetType="Button">
+        <Setter Property="ImageSource" Value="{AppThemeBinding Light={StaticResource IcLogoutPrimaryLight}, Dark={StaticResource IcLogoutPrimaryDark}}" />
+    </Style>
+    <FileImageSource x:Key="IcPaletteMutedLight" File="ic_palette_muted_light.svg" />
+    <FileImageSource x:Key="IcPaletteMutedDark" File="ic_palette_muted_dark.svg" />
+    <Style x:Key="IcPaletteMuted" TargetType="Image">
+        <Setter Property="Source" Value="{AppThemeBinding Light={StaticResource IcPaletteMutedLight}, Dark={StaticResource IcPaletteMutedDark}}" />
+    </Style>
+    <Style x:Key="BtnIcPaletteMuted" TargetType="Button">
+        <Setter Property="ImageSource" Value="{AppThemeBinding Light={StaticResource IcPaletteMutedLight}, Dark={StaticResource IcPaletteMutedDark}}" />
+    </Style>
+    <FileImageSource x:Key="IcPalettePrimaryLight" File="ic_palette_primary_light.svg" />
+    <FileImageSource x:Key="IcPalettePrimaryDark" File="ic_palette_primary_dark.svg" />
+    <Style x:Key="IcPalettePrimary" TargetType="Image">
+        <Setter Property="Source" Value="{AppThemeBinding Light={StaticResource IcPalettePrimaryLight}, Dark={StaticResource IcPalettePrimaryDark}}" />
+    </Style>
+    <Style x:Key="BtnIcPalettePrimary" TargetType="Button">
+        <Setter Property="ImageSource" Value="{AppThemeBinding Light={StaticResource IcPalettePrimaryLight}, Dark={StaticResource IcPalettePrimaryDark}}" />
+    </Style>
+    <FileImageSource x:Key="IcPlusMutedLight" File="ic_plus_muted_light.svg" />
+    <FileImageSource x:Key="IcPlusMutedDark" File="ic_plus_muted_dark.svg" />
+    <Style x:Key="IcPlusMuted" TargetType="Image">
+        <Setter Property="Source" Value="{AppThemeBinding Light={StaticResource IcPlusMutedLight}, Dark={StaticResource IcPlusMutedDark}}" />
+    </Style>
+    <Style x:Key="BtnIcPlusMuted" TargetType="Button">
+        <Setter Property="ImageSource" Value="{AppThemeBinding Light={StaticResource IcPlusMutedLight}, Dark={StaticResource IcPlusMutedDark}}" />
+    </Style>
+    <FileImageSource x:Key="IcPlusOnprimaryLight" File="ic_plus_onprimary_light.svg" />
+    <FileImageSource x:Key="IcPlusOnprimaryDark" File="ic_plus_onprimary_dark.svg" />
+    <Style x:Key="IcPlusOnprimary" TargetType="Image">
+        <Setter Property="Source" Value="{AppThemeBinding Light={StaticResource IcPlusOnprimaryLight}, Dark={StaticResource IcPlusOnprimaryDark}}" />
+    </Style>
+    <Style x:Key="BtnIcPlusOnprimary" TargetType="Button">
+        <Setter Property="ImageSource" Value="{AppThemeBinding Light={StaticResource IcPlusOnprimaryLight}, Dark={StaticResource IcPlusOnprimaryDark}}" />
+    </Style>
+    <FileImageSource x:Key="IcPlusPrimaryLight" File="ic_plus_primary_light.svg" />
+    <FileImageSource x:Key="IcPlusPrimaryDark" File="ic_plus_primary_dark.svg" />
+    <Style x:Key="IcPlusPrimary" TargetType="Image">
+        <Setter Property="Source" Value="{AppThemeBinding Light={StaticResource IcPlusPrimaryLight}, Dark={StaticResource IcPlusPrimaryDark}}" />
+    </Style>
+    <Style x:Key="BtnIcPlusPrimary" TargetType="Button">
+        <Setter Property="ImageSource" Value="{AppThemeBinding Light={StaticResource IcPlusPrimaryLight}, Dark={StaticResource IcPlusPrimaryDark}}" />
+    </Style>
+    <FileImageSource x:Key="IcRefreshMutedLight" File="ic_refresh_muted_light.svg" />
+    <FileImageSource x:Key="IcRefreshMutedDark" File="ic_refresh_muted_dark.svg" />
+    <Style x:Key="IcRefreshMuted" TargetType="Image">
+        <Setter Property="Source" Value="{AppThemeBinding Light={StaticResource IcRefreshMutedLight}, Dark={StaticResource IcRefreshMutedDark}}" />
+    </Style>
+    <Style x:Key="BtnIcRefreshMuted" TargetType="Button">
+        <Setter Property="ImageSource" Value="{AppThemeBinding Light={StaticResource IcRefreshMutedLight}, Dark={StaticResource IcRefreshMutedDark}}" />
+    </Style>
+    <FileImageSource x:Key="IcRefreshPrimaryLight" File="ic_refresh_primary_light.svg" />
+    <FileImageSource x:Key="IcRefreshPrimaryDark" File="ic_refresh_primary_dark.svg" />
+    <Style x:Key="IcRefreshPrimary" TargetType="Image">
+        <Setter Property="Source" Value="{AppThemeBinding Light={StaticResource IcRefreshPrimaryLight}, Dark={StaticResource IcRefreshPrimaryDark}}" />
+    </Style>
+    <Style x:Key="BtnIcRefreshPrimary" TargetType="Button">
+        <Setter Property="ImageSource" Value="{AppThemeBinding Light={StaticResource IcRefreshPrimaryLight}, Dark={StaticResource IcRefreshPrimaryDark}}" />
+    </Style>
+    <FileImageSource x:Key="IcRefreshSecondaryLight" File="ic_refresh_secondary_light.svg" />
+    <FileImageSource x:Key="IcRefreshSecondaryDark" File="ic_refresh_secondary_dark.svg" />
+    <Style x:Key="IcRefreshSecondary" TargetType="Image">
+        <Setter Property="Source" Value="{AppThemeBinding Light={StaticResource IcRefreshSecondaryLight}, Dark={StaticResource IcRefreshSecondaryDark}}" />
+    </Style>
+    <Style x:Key="BtnIcRefreshSecondary" TargetType="Button">
+        <Setter Property="ImageSource" Value="{AppThemeBinding Light={StaticResource IcRefreshSecondaryLight}, Dark={StaticResource IcRefreshSecondaryDark}}" />
+    </Style>
+    <FileImageSource x:Key="IcSearchMutedLight" File="ic_search_muted_light.svg" />
+    <FileImageSource x:Key="IcSearchMutedDark" File="ic_search_muted_dark.svg" />
+    <Style x:Key="IcSearchMuted" TargetType="Image">
+        <Setter Property="Source" Value="{AppThemeBinding Light={StaticResource IcSearchMutedLight}, Dark={StaticResource IcSearchMutedDark}}" />
+    </Style>
+    <Style x:Key="BtnIcSearchMuted" TargetType="Button">
+        <Setter Property="ImageSource" Value="{AppThemeBinding Light={StaticResource IcSearchMutedLight}, Dark={StaticResource IcSearchMutedDark}}" />
+    </Style>
+    <FileImageSource x:Key="IcSearchPrimaryLight" File="ic_search_primary_light.svg" />
+    <FileImageSource x:Key="IcSearchPrimaryDark" File="ic_search_primary_dark.svg" />
+    <Style x:Key="IcSearchPrimary" TargetType="Image">
+        <Setter Property="Source" Value="{AppThemeBinding Light={StaticResource IcSearchPrimaryLight}, Dark={StaticResource IcSearchPrimaryDark}}" />
+    </Style>
+    <Style x:Key="BtnIcSearchPrimary" TargetType="Button">
+        <Setter Property="ImageSource" Value="{AppThemeBinding Light={StaticResource IcSearchPrimaryLight}, Dark={StaticResource IcSearchPrimaryDark}}" />
+    </Style>
+    <FileImageSource x:Key="IcSendOnprimaryLight" File="ic_send_onprimary_light.svg" />
+    <FileImageSource x:Key="IcSendOnprimaryDark" File="ic_send_onprimary_dark.svg" />
+    <Style x:Key="IcSendOnprimary" TargetType="Image">
+        <Setter Property="Source" Value="{AppThemeBinding Light={StaticResource IcSendOnprimaryLight}, Dark={StaticResource IcSendOnprimaryDark}}" />
+    </Style>
+    <Style x:Key="BtnIcSendOnprimary" TargetType="Button">
+        <Setter Property="ImageSource" Value="{AppThemeBinding Light={StaticResource IcSendOnprimaryLight}, Dark={StaticResource IcSendOnprimaryDark}}" />
+    </Style>
+    <FileImageSource x:Key="IcSendPrimaryLight" File="ic_send_primary_light.svg" />
+    <FileImageSource x:Key="IcSendPrimaryDark" File="ic_send_primary_dark.svg" />
+    <Style x:Key="IcSendPrimary" TargetType="Image">
+        <Setter Property="Source" Value="{AppThemeBinding Light={StaticResource IcSendPrimaryLight}, Dark={StaticResource IcSendPrimaryDark}}" />
+    </Style>
+    <Style x:Key="BtnIcSendPrimary" TargetType="Button">
+        <Setter Property="ImageSource" Value="{AppThemeBinding Light={StaticResource IcSendPrimaryLight}, Dark={StaticResource IcSendPrimaryDark}}" />
+    </Style>
+    <FileImageSource x:Key="IcShieldPrimaryLight" File="ic_shield_primary_light.svg" />
+    <FileImageSource x:Key="IcShieldPrimaryDark" File="ic_shield_primary_dark.svg" />
+    <Style x:Key="IcShieldPrimary" TargetType="Image">
+        <Setter Property="Source" Value="{AppThemeBinding Light={StaticResource IcShieldPrimaryLight}, Dark={StaticResource IcShieldPrimaryDark}}" />
+    </Style>
+    <Style x:Key="BtnIcShieldPrimary" TargetType="Button">
+        <Setter Property="ImageSource" Value="{AppThemeBinding Light={StaticResource IcShieldPrimaryLight}, Dark={StaticResource IcShieldPrimaryDark}}" />
+    </Style>
+    <FileImageSource x:Key="IcShieldSuccessLight" File="ic_shield_success_light.svg" />
+    <FileImageSource x:Key="IcShieldSuccessDark" File="ic_shield_success_dark.svg" />
+    <Style x:Key="IcShieldSuccess" TargetType="Image">
+        <Setter Property="Source" Value="{AppThemeBinding Light={StaticResource IcShieldSuccessLight}, Dark={StaticResource IcShieldSuccessDark}}" />
+    </Style>
+    <Style x:Key="BtnIcShieldSuccess" TargetType="Button">
+        <Setter Property="ImageSource" Value="{AppThemeBinding Light={StaticResource IcShieldSuccessLight}, Dark={StaticResource IcShieldSuccessDark}}" />
+    </Style>
+    <FileImageSource x:Key="IcSparklePrimaryLight" File="ic_sparkle_primary_light.svg" />
+    <FileImageSource x:Key="IcSparklePrimaryDark" File="ic_sparkle_primary_dark.svg" />
+    <Style x:Key="IcSparklePrimary" TargetType="Image">
+        <Setter Property="Source" Value="{AppThemeBinding Light={StaticResource IcSparklePrimaryLight}, Dark={StaticResource IcSparklePrimaryDark}}" />
+    </Style>
+    <Style x:Key="BtnIcSparklePrimary" TargetType="Button">
+        <Setter Property="ImageSource" Value="{AppThemeBinding Light={StaticResource IcSparklePrimaryLight}, Dark={StaticResource IcSparklePrimaryDark}}" />
+    </Style>
+    <FileImageSource x:Key="IcSparkleSecondaryLight" File="ic_sparkle_secondary_light.svg" />
+    <FileImageSource x:Key="IcSparkleSecondaryDark" File="ic_sparkle_secondary_dark.svg" />
+    <Style x:Key="IcSparkleSecondary" TargetType="Image">
+        <Setter Property="Source" Value="{AppThemeBinding Light={StaticResource IcSparkleSecondaryLight}, Dark={StaticResource IcSparkleSecondaryDark}}" />
+    </Style>
+    <Style x:Key="BtnIcSparkleSecondary" TargetType="Button">
+        <Setter Property="ImageSource" Value="{AppThemeBinding Light={StaticResource IcSparkleSecondaryLight}, Dark={StaticResource IcSparkleSecondaryDark}}" />
+    </Style>
+    <FileImageSource x:Key="IcStorageMutedLight" File="ic_storage_muted_light.svg" />
+    <FileImageSource x:Key="IcStorageMutedDark" File="ic_storage_muted_dark.svg" />
+    <Style x:Key="IcStorageMuted" TargetType="Image">
+        <Setter Property="Source" Value="{AppThemeBinding Light={StaticResource IcStorageMutedLight}, Dark={StaticResource IcStorageMutedDark}}" />
+    </Style>
+    <Style x:Key="BtnIcStorageMuted" TargetType="Button">
+        <Setter Property="ImageSource" Value="{AppThemeBinding Light={StaticResource IcStorageMutedLight}, Dark={StaticResource IcStorageMutedDark}}" />
+    </Style>
+    <FileImageSource x:Key="IcStoragePrimaryLight" File="ic_storage_primary_light.svg" />
+    <FileImageSource x:Key="IcStoragePrimaryDark" File="ic_storage_primary_dark.svg" />
+    <Style x:Key="IcStoragePrimary" TargetType="Image">
+        <Setter Property="Source" Value="{AppThemeBinding Light={StaticResource IcStoragePrimaryLight}, Dark={StaticResource IcStoragePrimaryDark}}" />
+    </Style>
+    <Style x:Key="BtnIcStoragePrimary" TargetType="Button">
+        <Setter Property="ImageSource" Value="{AppThemeBinding Light={StaticResource IcStoragePrimaryLight}, Dark={StaticResource IcStoragePrimaryDark}}" />
+    </Style>
+    <FileImageSource x:Key="IcSyncMutedLight" File="ic_sync_muted_light.svg" />
+    <FileImageSource x:Key="IcSyncMutedDark" File="ic_sync_muted_dark.svg" />
+    <Style x:Key="IcSyncMuted" TargetType="Image">
+        <Setter Property="Source" Value="{AppThemeBinding Light={StaticResource IcSyncMutedLight}, Dark={StaticResource IcSyncMutedDark}}" />
+    </Style>
+    <Style x:Key="BtnIcSyncMuted" TargetType="Button">
+        <Setter Property="ImageSource" Value="{AppThemeBinding Light={StaticResource IcSyncMutedLight}, Dark={StaticResource IcSyncMutedDark}}" />
+    </Style>
+    <FileImageSource x:Key="IcSyncPrimaryLight" File="ic_sync_primary_light.svg" />
+    <FileImageSource x:Key="IcSyncPrimaryDark" File="ic_sync_primary_dark.svg" />
+    <Style x:Key="IcSyncPrimary" TargetType="Image">
+        <Setter Property="Source" Value="{AppThemeBinding Light={StaticResource IcSyncPrimaryLight}, Dark={StaticResource IcSyncPrimaryDark}}" />
+    </Style>
+    <Style x:Key="BtnIcSyncPrimary" TargetType="Button">
+        <Setter Property="ImageSource" Value="{AppThemeBinding Light={StaticResource IcSyncPrimaryLight}, Dark={StaticResource IcSyncPrimaryDark}}" />
+    </Style>
+    <FileImageSource x:Key="IcTrashDangerLight" File="ic_trash_danger_light.svg" />
+    <FileImageSource x:Key="IcTrashDangerDark" File="ic_trash_danger_dark.svg" />
+    <Style x:Key="IcTrashDanger" TargetType="Image">
+        <Setter Property="Source" Value="{AppThemeBinding Light={StaticResource IcTrashDangerLight}, Dark={StaticResource IcTrashDangerDark}}" />
+    </Style>
+    <Style x:Key="BtnIcTrashDanger" TargetType="Button">
+        <Setter Property="ImageSource" Value="{AppThemeBinding Light={StaticResource IcTrashDangerLight}, Dark={StaticResource IcTrashDangerDark}}" />
+    </Style>
+    <FileImageSource x:Key="IcTrashPrimaryLight" File="ic_trash_primary_light.svg" />
+    <FileImageSource x:Key="IcTrashPrimaryDark" File="ic_trash_primary_dark.svg" />
+    <Style x:Key="IcTrashPrimary" TargetType="Image">
+        <Setter Property="Source" Value="{AppThemeBinding Light={StaticResource IcTrashPrimaryLight}, Dark={StaticResource IcTrashPrimaryDark}}" />
+    </Style>
+    <Style x:Key="BtnIcTrashPrimary" TargetType="Button">
+        <Setter Property="ImageSource" Value="{AppThemeBinding Light={StaticResource IcTrashPrimaryLight}, Dark={StaticResource IcTrashPrimaryDark}}" />
+    </Style>
+    <FileImageSource x:Key="IcUsersPrimaryLight" File="ic_users_primary_light.svg" />
+    <FileImageSource x:Key="IcUsersPrimaryDark" File="ic_users_primary_dark.svg" />
+    <Style x:Key="IcUsersPrimary" TargetType="Image">
+        <Setter Property="Source" Value="{AppThemeBinding Light={StaticResource IcUsersPrimaryLight}, Dark={StaticResource IcUsersPrimaryDark}}" />
+    </Style>
+    <Style x:Key="BtnIcUsersPrimary" TargetType="Button">
+        <Setter Property="ImageSource" Value="{AppThemeBinding Light={StaticResource IcUsersPrimaryLight}, Dark={StaticResource IcUsersPrimaryDark}}" />
+    </Style>
+    <FileImageSource x:Key="IcUsersSecondaryLight" File="ic_users_secondary_light.svg" />
+    <FileImageSource x:Key="IcUsersSecondaryDark" File="ic_users_secondary_dark.svg" />
+    <Style x:Key="IcUsersSecondary" TargetType="Image">
+        <Setter Property="Source" Value="{AppThemeBinding Light={StaticResource IcUsersSecondaryLight}, Dark={StaticResource IcUsersSecondaryDark}}" />
+    </Style>
+    <Style x:Key="BtnIcUsersSecondary" TargetType="Button">
+        <Setter Property="ImageSource" Value="{AppThemeBinding Light={StaticResource IcUsersSecondaryLight}, Dark={StaticResource IcUsersSecondaryDark}}" />
+    </Style>
+    <FileImageSource x:Key="IcCheckSecondaryLight" File="ic_check_secondary_light.svg" />
+    <FileImageSource x:Key="IcCheckSecondaryDark" File="ic_check_secondary_dark.svg" />
+    <Style x:Key="IcCheckSecondary" TargetType="Image">
+        <Setter Property="Source" Value="{AppThemeBinding Light={StaticResource IcCheckSecondaryLight}, Dark={StaticResource IcCheckSecondaryDark}}" />
+    </Style>
+</ResourceDictionary>

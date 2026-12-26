@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Duet.App.ViewModels"
+             x:Class="Duet.App.Pages.SettingsPage"
+             x:DataType="vm:SettingsViewModel"
+             Title="Ещё">
+    <ScrollView>
+        <VerticalStackLayout Padding="16,12,16,24" Spacing="14" MaximumWidthRequest="520" HorizontalOptions="Center">
+
+            <!-- Профиль пары -->
+            <Border Style="{StaticResource HeroCard}" Padding="18">
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
+                    <Grid WidthRequest="56" HeightRequest="56" VerticalOptions="Center">
+                        <Ellipse WidthRequest="40" HeightRequest="40" HorizontalOptions="Start" VerticalOptions="Center"
+                                 Fill="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}" Opacity="0.85" />
+                        <Ellipse WidthRequest="40" HeightRequest="40" HorizontalOptions="End" VerticalOptions="Center"
+                                 Fill="{AppThemeBinding Light={StaticResource SecondaryLight}, Dark={StaticResource SecondaryDark}}" Opacity="0.85" />
+                        <Image Style="{StaticResource IcHeartOnprimary}" WidthRequest="20" HeightRequest="20"
+                               HorizontalOptions="Center" VerticalOptions="Center" />
+                    </Grid>
+                    <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                        <Label Text="НАША ПАРА" Style="{StaticResource Eyebrow}" />
+                        <Label Text="{Binding UserName}" FontSize="22" FontAttributes="Bold" />
+                        <Label Text="{Binding RoleLabel}" Style="{StaticResource Caption}" />
+                        <Label Text="{Binding CoupleState}" Style="{StaticResource Caption}" />
+                    </VerticalStackLayout>
+                </Grid>
+            </Border>
+
+            <!-- Быстрый переход к традициям -->
+            <Border Style="{StaticResource TonalCard}" Padding="0">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding OpenCoupleFeaturesCommand}" />
+                </Border.GestureRecognizers>
+                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12" Padding="16,14">
+                    <Image Grid.Column="0" Style="{StaticResource IcSparkleSecondary}" WidthRequest="24" HeightRequest="24"
+                           VerticalOptions="Center" />
+                    <VerticalStackLayout Grid.Column="1" Spacing="2">
+                        <Label Text="Наша пара" Style="{StaticResource SectionTitle}" />
+                        <Label Text="Списки · годовщины · стрики · объятия · капсула" Style="{StaticResource Caption}" />
+                    </VerticalStackLayout>
+                    <Image Grid.Column="2" Style="{StaticResource IcArrowRightPrimary}" WidthRequest="20" HeightRequest="20"
+                           VerticalOptions="Center" />
+                </Grid>
+            </Border>
+
+            <!-- Хранилище -->
+            <Border Padding="16">
+                <VerticalStackLayout Spacing="8">
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                        <Image Grid.Column="0" Style="{StaticResource IcStoragePrimary}" WidthRequest="20" HeightRequest="20"
+                               VerticalOptions="Center" />
+                        <Label Grid.Column="1" Text="Хранилище пары" Style="{StaticResource SectionTitle}" VerticalOptions="Center" />
+                    </Grid>
+                    <Label Text="{Binding StorageText}" Style="{StaticResource Caption}" />
+                    <ProgressBar Progress="{Binding StoragePercent, Converter={StaticResource PercentConverter}}"
+                                 ProgressColor="{Binding StorageColor}" HeightRequest="7" Margin="0,2" />
+                    <Label Text="80% — предупреждение · 95% — блокировка загрузок" Style="{StaticResource Caption}"
+                           IsVisible="{Binding StorageWarning}"
+                           TextColor="{AppThemeBinding Light={StaticResource DangerLight}, Dark={StaticResource DangerDark}}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Приватность цикла -->
+            <Border Style="{StaticResource PrimaryTonalCard}" Padding="16">
+                <VerticalStackLayout Spacing="8">
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                        <Image Grid.Column="0" Style="{StaticResource IcLockPrimary}" WidthRequest="20" HeightRequest="20"
+                               VerticalOptions="Center" />
+                        <Label Grid.Column="1" Text="Цикл · приватно" Style="{StaticResource SectionTitle}" VerticalOptions="Center" />
+                    </Grid>
+                    <Label Text="Данные цикла шифруются на устройстве (AES-256-GCM). Сервер хранит только шифрованный блок; прогнозы и напоминания доступны лишь на вашем телефоне. Шаринг партнёру — по явному согласию."
+                           Style="{StaticResource Caption}" />
+                    <Label Text="Прогнозы цикла не являются контрацепцией." FontSize="12" FontAttributes="Bold"
+                           TextColor="{AppThemeBinding Light={StaticResource OnPrimaryContainerLight}, Dark={StaticResource OnPrimaryContainerDark}}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Оформление -->
+            <Border Padding="16">
+                <VerticalStackLayout Spacing="8">
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                        <Image Grid.Column="0" Style="{StaticResource IcPaletteMuted}" WidthRequest="20" HeightRequest="20"
+                               VerticalOptions="Center" />
+                        <Label Grid.Column="1" Text="Оформление" Style="{StaticResource SectionTitle}" VerticalOptions="Center" />
+                    </Grid>
+                    <Picker ItemsSource="{Binding ThemeOptions}" SelectedItem="{Binding SelectedThemeLabel}" Title="Тема" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Подключение -->
+            <Border Padding="16">
+                <VerticalStackLayout Spacing="8">
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                        <Image Grid.Column="0" Style="{StaticResource IcLinkMuted}" WidthRequest="20" HeightRequest="20"
+                               VerticalOptions="Center" />
+                        <Label Grid.Column="1" Text="Подключение" Style="{StaticResource SectionTitle}" VerticalOptions="Center" />
+                    </Grid>
+                    <Label Text="Адрес сервера" Style="{StaticResource SectionLabel}" />
+                    <Entry Text="{Binding ServerUrl}" Keyboard="Url" />
+                    <Button Text="Сохранить адрес" Style="{StaticResource FilledTonalButton}"
+                            Command="{Binding SaveServerCommand}" HorizontalOptions="Start" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Пара и синхронизация -->
+            <Border Padding="16">
+                <VerticalStackLayout Spacing="8">
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                        <Image Grid.Column="0" Style="{StaticResource IcSyncMuted}" WidthRequest="20" HeightRequest="20"
+                               VerticalOptions="Center" />
+                        <Label Grid.Column="1" Text="Пара и синхронизация" Style="{StaticResource SectionTitle}" VerticalOptions="Center" />
+                    </Grid>
+                    <Button Text="Создать инвайт (24 ч)" Style="{StaticResource SubtleButton}"
+                            Command="{Binding CreateInviteCommand}" IsVisible="{Binding IsOwner}" />
+                    <Button Text="Синхронизировать сейчас" Style="{StaticResource FilledTonalButton}"
+                            Command="{Binding SyncNowCommand}" IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBool}}" />
+                    <Label Text="{Binding PendingChanges, StringFormat='Ожидают отправки: {0}'}" Style="{StaticResource Caption}"
+                           IsVisible="{Binding PendingChanges, Converter={StaticResource PositiveInt}}"
+                           TextColor="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Text="{Binding Status}" TextColor="{AppThemeBinding Light={StaticResource SecondaryLight}, Dark={StaticResource SecondaryDark}}"
+                   IsVisible="{Binding Status, Converter={StaticResource NotNullToBool}}" />
+            <Label Text="{Binding Error}" TextColor="{AppThemeBinding Light={StaticResource DangerLight}, Dark={StaticResource DangerDark}}"
+                   IsVisible="{Binding Error, Converter={StaticResource NotNullToBool}}" />
+
+            <Button Text="Выйти" Style="{StaticResource DangerButton}" Command="{Binding LogoutCommand}"
+                    Margin="0,6,0,0" />
+            <Label Text="Duet · только для двоих ♡" Style="{StaticResource Caption}" HorizontalOptions="Center" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

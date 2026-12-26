@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="colorPrimary">#F2A9C4</color>
+    <color name="colorPrimaryDark">#151118</color>
+    <color name="colorAccent">#C9BEF5</color>
+
+    <!-- Системные панели и поля ввода (тёмная тема) -->
+    <color name="duet_status_bar">#151118</color>
+    <color name="duet_navigation_bar">#151118</color>
+    <color name="duet_input_bg">#27202D</color>
+    <color name="duet_input_stroke">#4C3F52</color>
+</resources>

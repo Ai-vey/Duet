@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Duet.App.ViewModels"
+             x:Class="Duet.App.Pages.TaskEditPage"
+             x:DataType="vm:TaskEditViewModel"
+             Title="Задача">
+    <ScrollView>
+        <VerticalStackLayout Padding="16,12,16,24" Spacing="14" MaximumWidthRequest="480" HorizontalOptions="Center">
+
+            <Border Padding="16">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="О ЗАДАЧЕ" Style="{StaticResource Eyebrow}" />
+                    <Label Text="Название" Style="{StaticResource SectionLabel}" />
+                    <Entry Text="{Binding Title}" Placeholder="Что нужно сделать?" />
+                    <Label Text="Описание" Style="{StaticResource SectionLabel}" Margin="0,6,0,0" />
+                    <Editor Text="{Binding Description}" HeightRequest="90" Placeholder="Необязательно" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Padding="16">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="ДЕТАЛИ" Style="{StaticResource Eyebrow}" />
+                    <Label Text="Исполнитель" Style="{StaticResource SectionLabel}" />
+                    <Picker ItemsSource="{Binding AssigneeModes}" SelectedItem="{Binding AssigneeMode}" />
+                    <Label Text="Приоритет" Style="{StaticResource SectionLabel}" Margin="0,6,0,0" />
+                    <Picker ItemsSource="{Binding Priorities}" SelectedItem="{Binding Priority}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Padding="16">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="СРОК И НАПОМИНАНИЯ" Style="{StaticResource Eyebrow}" />
+                    <HorizontalStackLayout Spacing="10">
+                        <Switch IsToggled="{Binding HasDueDate}" />
+                        <Label Text="Задать срок" VerticalOptions="Center" />
+                        <Switch IsToggled="{Binding IsAllDay}" IsVisible="{Binding HasDueDate}" />
+                        <Label Text="Весь день" IsVisible="{Binding HasDueDate}" VerticalOptions="Center" />
+                    </HorizontalStackLayout>
+                    <HorizontalStackLayout Spacing="8" IsVisible="{Binding HasDueDate}">
+                        <DatePicker Date="{Binding DueDate}" HorizontalOptions="Fill" />
+                        <TimePicker Time="{Binding DueTime}" IsVisible="{Binding IsAllDay, Converter={StaticResource InverseBool}}" />
+                    </HorizontalStackLayout>
+                    <Label Text="Напоминания (минуты через запятую, например -15)" Style="{StaticResource SectionLabel}" Margin="0,6,0,0" />
+                    <Entry Text="{Binding ReminderOffsets}" Keyboard="Numeric" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Text="{Binding Error}" TextColor="{AppThemeBinding Light={StaticResource DangerLight}, Dark={StaticResource DangerDark}}"
+                   IsVisible="{Binding Error, Converter={StaticResource NotNullToBool}}" />
+
+            <Button Text="Сохранить" Style="{StaticResource PrimaryButton}"
+                    Command="{Binding SaveCommand}" IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBool}}" Margin="0,6,0,0" />
+            <Button Text="Добавить подзадачу" Style="{StaticResource FilledTonalButton}"
+                    Command="{Binding AddSubtaskCommand}" IsVisible="{Binding IsNew, Converter={StaticResource InverseBool}}" />
+            <Button Text="Удалить" Style="{StaticResource DangerButton}"
+                    Command="{Binding DeleteCommand}" IsVisible="{Binding IsNew, Converter={StaticResource InverseBool}}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
