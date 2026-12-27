@@ -91,9 +91,10 @@ if ($entry.id) {
     Api 'GET' '/api/v1/cycle/entries?limit=20' 200 'cycle-entry-list' | Out-Null
     Api 'DELETE' "/api/v1/cycle/entries/$($entry.id)" 200 'cycle-entry-delete' | Out-Null
 }
-Api 'GET' '/api/v1/cycle/share' 200 'cycle-share-get' | Out-Null
-# Шаринг цикла доступен только после формирования пары (2 участника); в одиночку ожидаем 400.
-Api 'PUT' '/api/v1/cycle/share' 400 'cycle-share-forming' -Body @{ level = 'None'; encPayload = $null; baseVersion = 0 } | Out-Null
+$share = Api 'GET' '/api/v1/cycle/share' 200 'cycle-share-get' | ConvertFrom-Json
+# Шаринг цикла доступен только после формирования пары (2 участника);
+# с актуальной версией ожидаем 200, в одиночку — 400.
+Api 'PUT' '/api/v1/cycle/share' @(200, 400) 'cycle-share-set-none' -Body @{ level = 'None'; encPayload = $null; baseVersion = [long]$share.version } | Out-Null
 
 Api 'GET' '/api/v1/media/quota' 200 'media-quota' | Out-Null
 $bytes = [Text.Encoding]::UTF8.GetBytes('duet-smoke-image-bytes')

@@ -22,7 +22,9 @@ $env:PATH = [Environment]::GetEnvironmentVariable('Path', 'Machine') + ';' + [En
 
 function New-RandomSecret([int]$Length) {
     $alphabet = 'abcdefghijkmnopqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789'
-    $bytes = [Security.Cryptography.RandomNumberGenerator]::GetBytes($Length)
+    $bytes = New-Object byte[] $Length
+    $rng = [System.Security.Cryptography.RandomNumberGenerator]::Create()
+    try { $rng.GetBytes($bytes) } finally { $rng.Dispose() }
     $chars = for ($i = 0; $i -lt $Length; $i++) { $alphabet[$bytes[$i] % $alphabet.Length] }
     return -join $chars
 }
@@ -162,6 +164,29 @@ try {
 [IO.File]::WriteAllText((Join-Path $serverDir 'appsettings.Local.json'), $json, (New-Object System.Text.UTF8Encoding($false)))
 Write-Host "  wrote $(Join-Path $serverDir 'appsettings.Local.json')"
 
+# The Windows service runs under LocalSystem and cannot read the current user's
+# dotnet user-secrets. Store generated secrets next to the published exe with a
+# restricted ACL (outside the repository) so both manual and service runs work.
+$secretsPath = Join-Path $serverDir 'appsettings.Secrets.json'
+$secretsJson = [ordered]@{
+    ConnectionStrings = [ordered]@{ Duet = $conn }
+    Duet              = [ordered]@{ JwtSigningKey = $jwtKey }
+} | ConvertTo-Json -Depth 5
+[IO.File]::WriteAllText($secretsPath, $secretsJson, (New-Object System.Text.UTF8Encoding($false)))
+try {
+    $acl = Get-Acl -LiteralPath $secretsPath
+    $acl.SetAccessRuleProtection($true, $false)
+    foreach ($oldRule in @($acl.Access)) { $acl.RemoveAccessRule($oldRule) | Out-Null }
+    foreach ($identity in @("$env:USERDOMAIN\$env:USERNAME", 'NT AUTHORITY\SYSTEM', 'BUILTIN\Administrators')) {
+        $acl.AddAccessRule((New-Object System.Security.AccessControl.FileSystemAccessRule($identity, 'FullControl', 'Allow')))
+    }
+    Set-Acl -LiteralPath $secretsPath -AclObject $acl
+} catch {
+    Write-Host "  [warn] could not restrict ACL on $secretsPath : $($_.Exception.Message)"
+}
+Write-Host "  wrote $secretsPath (restricted ACL)"
+
+$serviceStarted = $false
 if (Test-IsAdmin) {
     $ruleName = "Duet HTTPS ($HttpsPort)"
     if (-not (Get-NetFirewallRule -DisplayName $ruleName -ErrorAction SilentlyContinue)) {
@@ -181,10 +206,18 @@ if (Test-IsAdmin) {
             Write-Host '  service Duet.Server created'
         }
         Start-Service 'Duet.Server'
+        $serviceStarted = $true
     }
 } else {
-    Write-Host '  [skip] firewall/service require Administrator. Start manually:'
-    Write-Host "    & '$serverDir\Duet.Server.exe'"
+    Write-Host '  [skip] firewall/service require Administrator.'
+}
+
+if (-not $serviceStarted) {
+    $exe = Join-Path $serverDir 'Duet.Server.exe'
+    Write-Host "  starting published server: $exe"
+    Start-Process -FilePath $exe -WorkingDirectory $serverDir -WindowStyle Hidden `
+        -RedirectStandardOutput (Join-Path $DuetRoot 'server-stdout.log') `
+        -RedirectStandardError (Join-Path $DuetRoot 'server-stderr.log') | Out-Null
 }
 
 Write-Host '== Health check =='

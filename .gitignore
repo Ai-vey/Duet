@@ -9,6 +9,7 @@ obj/
 *.key
 appsettings.Development.json
 appsettings.Local.json
+appsettings.Secrets.json
 secrets.json
 Logs/
 Storage/

@@ -27,6 +27,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Configuration.AddJsonFile("appsettings.Local.json", optional: true, reloadOnChange: false);
 builder.Configuration.AddJsonFile(Path.Combine(AppContext.BaseDirectory, "appsettings.Local.json"), optional: true, reloadOnChange: false);
 builder.Configuration.AddUserSecrets<Program>();
+builder.Configuration.AddJsonFile(Path.Combine(AppContext.BaseDirectory, "appsettings.Secrets.json"), optional: true, reloadOnChange: false);
 builder.Host.UseWindowsService();
 
 var logPath = builder.Configuration.GetValue<string>("Serilog:LogPath")
