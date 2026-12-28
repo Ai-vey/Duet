@@ -4,6 +4,7 @@
     <Project Path="src/Duet.App/Duet.App.csproj" />
     <Project Path="src/Duet.Server/Duet.Server.csproj" />
     <Project Path="src/Duet.Shared/Duet.Shared.csproj" />
+    <Project Path="src/Duet.Tray/Duet.Tray.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Duet.Domain.Tests/Duet.Domain.Tests.csproj" />
