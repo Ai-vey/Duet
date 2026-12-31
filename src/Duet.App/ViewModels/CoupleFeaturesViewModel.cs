@@ -95,7 +95,8 @@ public partial class CoupleFeaturesViewModel(DuetApi api, RealtimeService realti
             var hugStats = await api.GetHugStatsAsync();
             var digest = await api.GetCurrentDigestAsync();
             var capsules = await api.ListCapsulesAsync() ?? [];
-            var selected = lists.FirstOrDefault();
+            var previousId = SelectedList?.Id;
+            var selected = lists.FirstOrDefault(l => l.Id == previousId) ?? lists.FirstOrDefault();
             OnUi(() =>
             {
                 _suppressSelection = true;
